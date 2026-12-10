@@ -245,6 +245,81 @@
       font-weight: 800;
     }
     .set-button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+    .set-button.is-just-completed { animation: set-button-pop .26s ease-out; }
+    @keyframes set-button-pop {
+      45% { transform: scale(1.13); }
+      100% { transform: scale(1); }
+    }
+    .progress-feedback {
+      position: fixed;
+      z-index: 40;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 50%;
+      display: flex;
+      width: max-content;
+      max-width: calc(100vw - 28px);
+      align-items: center;
+      gap: 10px;
+      overflow: visible;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -8px) scale(.97);
+    }
+    .progress-feedback.is-visible { animation: feedback-in .22s ease-out forwards; }
+    .progress-feedback.is-hiding { animation: feedback-out .18s ease-in forwards; }
+    .progress-feedback.is-finish { border-color: var(--accent); }
+    .feedback-icon {
+      display: inline-grid;
+      width: 28px;
+      height: 28px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--tint);
+      color: var(--accent);
+    }
+    .feedback-icon svg { width: 20px; height: 20px; }
+    #feedbackText { position: relative; z-index: 1; font-weight: 700; }
+    .feedback-particles {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .feedback-particles i {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--accent);
+      opacity: 0;
+    }
+    .feedback-particles i:nth-child(1) { --x: -54px; --y: -24px; --turn: -55deg; }
+    .feedback-particles i:nth-child(2) { --x: -32px; --y: 25px; --turn: 35deg; background: #e3a72f; }
+    .feedback-particles i:nth-child(3) { --x: 34px; --y: -28px; --turn: 60deg; background: #e36d82; }
+    .feedback-particles i:nth-child(4) { --x: 58px; --y: 20px; --turn: -35deg; }
+    .feedback-particles i:nth-child(5) { --x: 0px; --y: -34px; --turn: 25deg; background: #e3a72f; }
+    .feedback-particles i:nth-child(6) { --x: 5px; --y: 34px; --turn: -60deg; background: #e36d82; }
+    .progress-feedback.is-finish .feedback-particles i { animation: feedback-particle .72s ease-out both; }
+    @keyframes feedback-in {
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    @keyframes feedback-out {
+      to { opacity: 0; transform: translate(-50%, -5px) scale(.98); }
+    }
+    @keyframes feedback-particle {
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--turn)); }
+    }
     .exercise-actions { display: flex; flex: 0 0 auto; gap: 2px; }
     .icon-button {
       display: inline-grid;
@@ -489,6 +564,16 @@
     </div>
   </div>
 
+  <div id="progressFeedback" class="progress-feedback" hidden role="status" aria-live="polite">
+    <span class="feedback-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/>
+      </svg>
+    </span>
+    <span id="feedbackText"></span>
+    <span class="feedback-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+
   <nav class="bottom-nav" aria-label="Halaman">
     <button class="nav-button" data-page="jadwal" aria-current="page">Jadwal</button>
     <button class="nav-button" data-page="panduan">Panduan</button>
@@ -540,6 +625,8 @@
 
       var STORAGE_KEY = "jadwal-olahraga-v2";
       var memoryState = {};
+      var feedbackTimer = null;
+      var feedbackHideTimer = null;
       var todayIndex = (new Date().getDay() + 6) % 7;
       var currentDay = todayIndex;
       var $ = function (id) { return document.getElementById(id); };
@@ -571,6 +658,32 @@
           done += Math.min(item[1], saved.sets[index + "-" + itemIndex] || 0);
         });
         return { total: total, done: done };
+      }
+
+      function showProgressFeedback(percent) {
+        var messages = {
+          25: "Seperempat sesi selesai. Awal yang bagus.",
+          50: "Setengah sesi selesai. Lanjut pelan-pelan.",
+          75: "Tinggal sedikit lagi.",
+          100: "Sesi hari ini selesai. Kamu konsisten."
+        };
+        var feedback = $("progressFeedback");
+        clearTimeout(feedbackTimer);
+        clearTimeout(feedbackHideTimer);
+        feedback.hidden = false;
+        feedback.classList.remove("is-visible", "is-hiding", "is-finish");
+        $("feedbackText").textContent = messages[percent];
+        void feedback.offsetWidth;
+        feedback.classList.add("is-visible");
+        if (percent === 100) feedback.classList.add("is-finish");
+        feedbackTimer = setTimeout(function () {
+          feedback.classList.remove("is-visible", "is-finish");
+          feedback.classList.add("is-hiding");
+          feedbackHideTimer = setTimeout(function () {
+            feedback.hidden = true;
+            feedback.classList.remove("is-hiding");
+          }, 180);
+        }, percent === 100 ? 3200 : 2200);
       }
 
       function renderWeek() {
@@ -653,12 +766,22 @@
             var setNumber = Number(button.dataset.set);
             var previous = state.sets[key] || 0;
             var marking = setNumber > previous;
+            var previousTotals = getDayTotals(currentDay, state);
             state.sets[key] = marking ? setNumber : setNumber - 1;
             saveState(state);
             render();
 
             if (marking) {
+              var animatedButton = document.querySelector('.set-button[data-key="' + key + '"][data-set="' + setNumber + '"]');
+              if (animatedButton) animatedButton.classList.add("is-just-completed");
+
               var updatedTotals = getDayTotals(currentDay, state);
+              var milestone = [25, 50, 75, 100].filter(function (threshold) {
+                return previousTotals.total > 0 &&
+                  previousTotals.done * 100 < previousTotals.total * threshold &&
+                  updatedTotals.done * 100 >= updatedTotals.total * threshold;
+              }).pop();
+              if (milestone) showProgressFeedback(milestone);
               if (updatedTotals.done < updatedTotals.total) startRest(60);
               else stopRest();
             }
