@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2A3FFF">
+  <title>Masuk - Jadwal Olahraga</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #0e1b3d;
+      background: #eef0f4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    main {
+      width: min(100%, 380px);
+      padding: 32px;
+      border: 1px solid #cbd0dc;
+      border-radius: 20px;
+      background: #f8f9fc;
+      box-shadow: 0 12px 34px rgb(14 27 61 / 12%);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    p { margin: 0 0 24px; color: #566079; line-height: 1.5; }
+    label { display: block; margin-bottom: 8px; font-weight: 650; }
+    input, button {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 10px;
+      font: inherit;
+    }
+    input {
+      border: 1px solid #aeb5c5;
+      padding: 0 14px;
+      letter-spacing: 0.18em;
+    }
+    button {
+      margin-top: 14px;
+      border: 0;
+      color: #fff;
+      background: #2a3fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.65; cursor: wait; }
+    #message { min-height: 1.5em; margin: 14px 0 0; color: #a11b35; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Ruang olahraga kita</h1>
+    <p>Masukkan PIN untuk membuka jadwal.</p>
+    <form id="login-form">
+      <label for="pin">PIN</label>
+      <input id="pin" name="pin" type="password" inputmode="numeric"
+        pattern="[0-9]{12,}" minlength="12" maxlength="64"
+        autocomplete="current-password" required autofocus>
+      <button id="submit" type="submit">Masuk</button>
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script>
+    const form = document.getElementById("login-form");
+    const input = document.getElementById("pin");
+    const button = document.getElementById("submit");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.textContent = "";
+      button.disabled = true;
+
+      try {
+        const response = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pin: input.value }),
+        });
+        const result = await response.json();
+
+        if (response.ok && result.ok) {
+          window.location.replace("/");
+          return;
+        }
+        if (response.status === 401) {
+          message.textContent = "PIN tidak cocok.";
+          input.select();
+        } else if (response.status === 429) {
+          message.textContent = "Terlalu banyak percobaan. Coba lagi nanti.";
+        } else if (response.status === 503) {
+          message.textContent = "Akses belum dikonfigurasi. Hubungi pemilik app.";
+        } else {
+          message.textContent = "Belum bisa masuk. Coba lagi sebentar.";
+        }
+      } catch {
+        message.textContent = "Tidak bisa menghubungi server. Coba lagi.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
