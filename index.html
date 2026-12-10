@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A3FFF">
+<title>Jadwal Olahraga Rumahan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: 'var(--paper)', ink: 'var(--ink)', muted: 'var(--muted)', line: 'var(--line)',
+          accent: 'var(--accent)', tint: 'var(--tint)', onaccent: 'var(--on-accent)'
+        },
+        fontFamily: { sans: ['Archivo', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'] }
+      }
+    }
+  };
+</script>
+<style>
+  :root{
+    --paper:#EEF0F4; --ink:#0E1B3D; --muted:#566079; --line:#CBD0DC;
+    --accent:#2A3FFF; --tint:#DCE1FF; --on-accent:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0D1326; --ink:#EAEEFA; --muted:#9AA4C0; --line:#2A3250;
+      --accent:#8C9AFF; --tint:#1E2750; --on-accent:#0D1326;
+    }
+  }
+  body{background:var(--paper);color:var(--ink);-webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .w68{font-stretch:68%}
+  .w72{font-stretch:72%}
+  .w88{font-stretch:88%}
+  .sec{border-top:1px solid var(--line);margin-top:22px;padding-top:16px}
+  .sec ul{list-style:disc;padding-left:20px;margin:0}
+  .sec li{margin:6px 0}
+  .sec p{margin:0}
+  .sec p + p{margin-top:10px}
+  .h2{font-size:30px;font-weight:800;line-height:1.05;margin:28px 0 0;font-stretch:72%}
+</style>
+</head>
+<body class="font-sans text-base leading-normal">
+
+<header>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 text-sm text-muted md:px-8 md:py-5">
+    <span class="font-bold text-ink">Jadwal olahraga rumahan</span>
+    <nav class="hidden gap-7 md:flex" aria-label="Halaman">
+      <button data-page="jadwal" aria-current="page" class="-mb-0.5 cursor-pointer border-b-[3px] border-transparent px-0.5 py-1.5 text-base font-bold text-muted aria-[current=page]:border-accent aria-[current=page]:text-accent">Jadwal</button>
+      <button data-page="panduan" class="-mb-0.5 cursor-pointer border-b-[3px] border-transparent px-0.5 py-1.5 text-base font-bold text-muted aria-[current=page]:border-accent aria-[current=page]:text-accent">Panduan</button>
+    </nav>
+    <span>Target 40 ke 55 kg</span>
+  </div>
+</header>
+
+<div class="mx-auto max-w-6xl px-5 pb-44 md:px-8 md:pb-20">
+
+  <!-- JADWAL -->
+  <div id="page-jadwal">
+    <div class="md:grid md:grid-cols-[250px_1fr] md:items-start md:gap-12 lg:grid-cols-[280px_1fr]">
+      <aside class="md:sticky md:top-6">
+        <div id="week" class="grid grid-cols-7 gap-[5px] md:grid-cols-1 md:gap-2" role="tablist" aria-label="Pilih hari"></div>
+      </aside>
+      <main>
+        <h1 id="dayTitle" class="mt-6 text-[clamp(46px,15vw,68px)] font-extrabold leading-none tracking-[-0.01em] w68 md:mt-0 md:text-[76px]"></h1>
+        <p id="daySub" class="mt-1 text-[19px] font-semibold"></p>
+        <p id="dayGoal" class="text-muted"></p>
+        <p id="dayMeta" class="mt-3.5 text-sm text-muted"></p>
+        <div id="list" class="mt-5 lg:grid lg:grid-cols-2 lg:gap-x-12"></div>
+        <button id="resetBtn" class="mt-4 cursor-pointer py-2.5 text-sm text-muted underline underline-offset-4">Hapus centang hari ini</button>
+      </main>
+    </div>
+  </div>
+
+  <!-- PANDUAN -->
+  <div id="page-panduan" hidden>
+    <div class="md:grid md:grid-cols-2 md:gap-x-16">
+      <div>
+        <h2 class="h2" style="margin-top:8px">Aturan tiap sesi</h2>
+        <div class="sec">
+          <ul>
+            <li>Pemanasan 5 menit: jalan di tempat, putar bahu dan pinggul, 10 glute bridge ringan.</li>
+            <li>Istirahat antar set 60 detik. Timer jalan otomatis saat kamu menandai satu set.</li>
+            <li>Turun pelan sekitar 3 detik, tahan 1 sampai 2 detik saat otot terasa kencang.</li>
+            <li>Pendinginan 5 menit: regangkan paha, pantat, dan punggung.</li>
+            <li>Kalau badan sangat lelah, kurangi 1 set. Jangan dipaksa.</li>
+          </ul>
+        </div>
+
+        <h2 class="h2">Kalau dumbel 1 kg terasa ringan</h2>
+        <div class="sec">
+          <ul>
+            <li>Tiap 2 sampai 3 minggu, tambah 2 sampai 3 repetisi per set.</li>
+            <li>Perlambat gerakan: turun 4 detik, tahan 2 detik di bawah.</li>
+            <li>Pindah ke versi satu kaki, atau tambah 1 set.</li>
+            <li>Setelah 4 sampai 6 minggu, beli resistance band atau dumbel yang bisa ditambah beban.</li>
+          </ul>
+        </div>
+
+        <h2 class="h2">Soal gerakan elbow drive</h2>
+        <div class="sec">
+          <p>Elbow drive di jadwal ini dilakukan tanpa beban: badan condong sekitar 45 derajat, tarik siku ke belakang sambil menjepit tulang belikat dan tahan 2 detik. Karena tanpa beban, kuncinya ada di tahanan dan kontrol, bukan di kecepatan. Melatih punggung atas dan bahu belakang, yang membantu postur dan membuat pinggang tampak lebih ramping.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h2 md:!mt-2">Makan menentukan hasilnya</h2>
+        <div class="sec">
+          <ul>
+            <li>Olahraga membentuk, makanan jadi bahan bakunya. Tanpa kalori berlebih, badan malah makin kurus.</li>
+            <li>Makan besar 3 kali, ditambah camilan padat 2 sampai 3 kali: alpukat, selai kacang, telur, susu full cream, pisang, nasi.</li>
+            <li>Protein sekitar 1,6 gram per kg berat badan per hari.</li>
+            <li>Target aman: naik 0,25 sampai 0,5 kg per minggu, jadi 15 kg butuh sekitar 8 sampai 12 bulan.</li>
+            <li>Tidur 7 sampai 9 jam. Otot tumbuh saat istirahat.</li>
+          </ul>
+        </div>
+
+        <h2 class="h2">Perlu diperhatikan</h2>
+        <div class="sec">
+          <p><b>Periksa ke dokter atau ahli gizi dulu.</b> Dengan tinggi 172 cm, berat 40 kg setara BMI sekitar 13,5 dan itu sangat kurus. Dokter bisa memastikan tidak ada masalah medis dan memberi target kalori yang pas.</p>
+          <p>Latihan membesarkan pantat, paha, dan bahu. Ukuran dada sebagian besar mengikuti kenaikan berat badan, jadi latihan tidak bisa membesarkannya langsung. Bentuk jam pasir juga dipengaruhi tulang dan genetik.</p>
+          <p>Berhenti kalau ada nyeri tajam atau pusing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Timer istirahat -->
+<div id="rest" hidden role="status" aria-live="polite"
+     class="fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-20 bg-accent text-onaccent md:inset-x-auto md:bottom-6 md:right-6 md:w-96 md:overflow-hidden md:rounded-xl md:shadow-2xl">
+  <div class="mx-auto flex max-w-6xl items-center gap-4 px-5 py-2.5 md:px-5 md:py-3">
+    <span id="restLbl" class="flex-1 font-semibold">Istirahat</span>
+    <span id="restTime" class="min-w-[70px] text-right text-[34px] font-extrabold leading-none w68">1:00</span>
+    <button id="restSkip" class="cursor-pointer rounded-lg border-2 border-current px-3.5 py-2 font-bold">Lewati</button>
+  </div>
+</div>
+
+<!-- Navigasi bawah (HP) -->
+<nav class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Halaman">
+  <div class="grid grid-cols-2">
+    <button data-page="jadwal" aria-current="page" class="-mt-px h-14 cursor-pointer border-t-[3px] border-transparent font-bold text-muted aria-[current=page]:border-accent aria-[current=page]:text-accent">Jadwal</button>
+    <button data-page="panduan" class="-mt-px h-14 cursor-pointer border-t-[3px] border-transparent font-bold text-muted aria-[current=page]:border-accent aria-[current=page]:text-accent">Panduan</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var yt = function(q){ return "https://www.youtube.com/results?search_query=" + encodeURIComponent(q); };
+
+  // Ikon Heroicons (outline)
+  var ICON = {
+    play: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-7 w-7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z"/></svg>',
+    info: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-7 w-7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"/></svg>',
+    check: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="ml-1.5 inline h-5 w-5 align-[-3px] text-accent" role="img" aria-label="Selesai"><title>Selesai</title><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>'
+  };
+
+  var EX = {
+    sumo:   {n:"Sumo squat", main:"Paha dalam, pantat", sec:"Paha depan", tip:"Kaki lebar, ujung kaki mengarah keluar, lutut searah jari kaki. Pegang kedua dumbel di depan perut. Turun 3 detik.", q:"sumo squat proper form tutorial"},
+    sumop:  {n:"Sumo squat dengan pulse", main:"Paha dalam, pantat", sec:"Paha depan", tip:"Lakukan 10 squat penuh, lalu 5 pulse kecil di posisi paling bawah tanpa berdiri. Hitung semuanya sebagai 1 set.", q:"sumo squat pulse tutorial"},
+    rdl:    {n:"RDL (Romanian deadlift)", main:"Paha belakang, pantat", sec:"Punggung bawah", tip:"Dorong pinggul ke belakang, punggung tetap lurus, dumbel dekat kaki. Rasakan tarikan di paha belakang. Turun 3 detik.", q:"dumbbell romanian deadlift form tutorial"},
+    bulg:   {n:"Bulgarian split squat", main:"Pantat, paha depan", sec:"Paha belakang", tip:"Kaki belakang bertumpu di kasur. Badan sedikit condong ke depan supaya pantat lebih bekerja. Selesaikan satu kaki dulu, baru ganti.", q:"bulgarian split squat glute form tutorial"},
+    bridge: {n:"Glute bridge di kasur", main:"Pantat", sec:"Paha belakang", tip:"Tanpa alat. Angkat pinggul, tahan 2 detik di atas sambil meremas pantat, turun pelan.", q:"glute bridge proper form tutorial"},
+    bridge1:{n:"Glute bridge satu kaki", main:"Pantat", sec:"Paha belakang, perut", tip:"Satu kaki diluruskan ke atas. Jaga pinggul tetap rata, jangan miring ke satu sisi.", q:"single leg glute bridge tutorial"},
+    side:   {n:"Side lying leg raise", main:"Pantat samping (gluteus medius)", sec:"Pinggul", tip:"Tidur miring, kaki atas sedikit ke belakang. Angkat pelan, jangan diayun. Selesaikan satu sisi dulu.", q:"side lying leg raise glute medius tutorial"},
+    situp:  {n:"Sit up", main:"Perut", sec:"Otot pinggul depan", tip:"Kaki ditahan kasur atau bawah lemari. Naik dengan tenaga perut, jangan menarik leher.", q:"sit up proper form tutorial"},
+    curl:   {n:"Dumbbell curl", main:"Lengan depan (biceps)", sec:"Lengan bawah", tip:"Siku menempel di badan. Angkat, lalu turunkan pelan selama 3 detik.", q:"dumbbell bicep curl proper form tutorial"},
+    elbow:  {n:"Elbow drive tanpa beban", main:"Punggung atas, bahu belakang", sec:"Lengan belakang", tip:"Tanpa dumbel. Badan condong sekitar 45 derajat, tangan mengepal ringan di depan dada. Tarik kedua siku ke belakang sejauh mungkin, jepit tulang belikat, tahan 2 detik, lalu kembali pelan.", q:"unweighted elbow drive back exercise tutorial"},
+    push:   {n:"Push-up lutut", main:"Dada, bahu depan", sec:"Lengan belakang", tip:"Lutut bertumpu di kasur atau alas. Badan lurus dari lutut sampai kepala. Dada turun mendekati lantai.", q:"knee push up proper form tutorial"},
+    pullover:{n:"Dumbbell pullover", main:"Dada, punggung lebar", sec:"Lengan belakang", tip:"Telentang, lutut ditekuk. Pegang dumbel di atas dada dengan siku sedikit menekuk. Turunkan ke belakang kepala dengan lengan hampir lurus sampai dada dan sisi punggung terasa meregang, lalu tarik kembali ke atas dada. Turun 3 detik. Dengan dua dumbel 1 kg, pegang keduanya sekaligus atau satu per tangan.", q:"dumbbell pullover on floor tutorial"},
+    fly:    {n:"Floor fly", main:"Dada, terutama sisi luar", sec:"Bahu depan", tip:"Telentang, lutut ditekuk. Siku sedikit menekuk, buka kedua lengan lebar ke samping dengan busur besar sampai hampir menyentuh lantai, lalu satukan lagi di atas dada (boleh sedikit miring ke arah kepala). Turun 3 detik.", q:"dumbbell floor fly tutorial"},
+    fpress: {n:"Floor press", main:"Dada tengah", sec:"Bahu depan, lengan belakang", tip:"Telentang, lutut ditekuk. Turunkan dumbel ke samping dada sampai siku hampir menyentuh lantai, lalu dorong lurus ke atas. Boleh bergantian kiri dan kanan seperti di video. Turun 3 detik.", q:"dumbbell floor press tutorial"},
+    plank:  {n:"Plank", main:"Perut, otot inti", sec:"Bahu, pantat", tip:"Perut kencang, pinggul sejajar badan. Jangan biarkan pinggul turun atau naik.", q:"plank proper form tutorial"},
+    dead:   {n:"Dead bug", main:"Perut bawah, otot inti", sec:"Pinggul", tip:"Punggung bawah tetap menempel lantai. Gerakkan tangan dan kaki yang berlawanan, pelan.", q:"dead bug exercise tutorial"}
+  };
+
+  // [id, jumlah set, repetisi, satuan]
+  var PLAN = [
+    {k:"Sen", d:"Senin",  t:"Pantat dan paha A",     g:"Membentuk pantat penuh dan paha dalam.", items:[["sumo",4,"15",""],["rdl",4,"15",""],["bridge",3,"20",""],["side",3,"15","per sisi"]]},
+    {k:"Sel", d:"Selasa", t:"Dada dan punggung atas", g:"Dada, punggung atas, bahu belakang, dan lengan depan.", items:[["pullover",3,"12",""],["fly",3,"15",""],["fpress",3,"15",""],["elbow",3,"20",""],["curl",3,"15",""]]},
+    {k:"Rab", d:"Rabu",   t:"Pantat dan paha B",     g:"Membentuk pantat bulat dan paha samping.", items:[["bulg",4,"10","per kaki"],["sumop",3,"15",""],["side",3,"20","per sisi"],["bridge1",3,"12","per sisi"]]},
+    {k:"Kam", d:"Kamis",  t:"Perut dan pinggul",     g:"Perut rata dan pinggang ramping.", items:[["situp",4,"15",""],["bridge",3,"20",""],["side",3,"20","per sisi"],["plank",3,"30–45","detik"],["dead",3,"10","per sisi"]]},
+    {k:"Jum", d:"Jumat",  t:"Pantat dan paha C",     g:"Pantat penuh dan pinggul samping (hip dips).", items:[["rdl",4,"15",""],["bulg",3,"10","per kaki"],["sumo",4,"15",""],["bridge",3,"25",""]]},
+    {k:"Sab", d:"Sabtu",  t:"Dada, lengan, dan perut", g:"Dada, lengan depan, postur punggung atas, dan perut.", items:[["pullover",2,"12",""],["fly",2,"15",""],["fpress",2,"15",""],["curl",3,"15",""],["elbow",3,"20",""],["situp",3,"15",""]]},
+    {k:"Min", d:"Minggu", t:"Istirahat",             g:"Otot tumbuh saat istirahat.", rest:true, items:[]}
+  ];
+
+  var KEY = "jadwal-olahraga-v2";
+  var mem = {};
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY) || "{}"); }catch(e){ return mem; } }
+  function save(s){ mem = s; try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+
+  function weekId(){
+    var d = new Date(), t = new Date(d.getFullYear(),0,1);
+    return d.getFullYear() + "-" + Math.ceil((((d - t)/86400000) + t.getDay() + 1)/7);
+  }
+  function state(){
+    var s = load();
+    if(s.week !== weekId() || !s.sets) return {week:weekId(), sets:{}};
+    return s;
+  }
+
+  var todayIdx = (new Date().getDay() + 6) % 7;
+  var current = todayIdx;
+  var $ = function(id){ return document.getElementById(id); };
+
+  function dayTotals(i, s){
+    var total = 0, done = 0;
+    PLAN[i].items.forEach(function(it, j){
+      total += it[1];
+      done += Math.min(it[1], s.sets[i + "-" + j] || 0);
+    });
+    return {total:total, done:done};
+  }
+
+  function renderWeek(){
+    var s = state();
+    $("week").innerHTML = PLAN.map(function(p, i){
+      var t = dayTotals(i, s);
+      var pct = t.total ? Math.round(t.done / t.total * 100) : 0;
+      var on = i === current;
+      var cls = "w-full cursor-pointer rounded-md py-2 text-center text-sm font-bold md:flex md:items-center md:gap-3 md:rounded-lg md:px-4 md:py-3 md:text-left " +
+        (on ? "wd border border-ink bg-ink text-paper" : (i === todayIdx ? "wd border-2 border-accent text-ink" : "wd border border-line text-ink"));
+      var trackStyle = on ? "background:rgba(128,128,128,.45)" : "background:var(--line)";
+      var fillStyle = "width:" + pct + "%;background:" + (on ? "var(--paper)" : "var(--accent)");
+      return '<button class="' + cls + '" role="tab" aria-selected="' + on + '" data-i="' + i + '" aria-label="' + p.d + (i === todayIdx ? ", hari ini" : "") + '">' +
+        '<span class="md:hidden">' + p.k + '</span>' +
+        '<span class="hidden text-left md:block"><span class="block text-base font-bold">' + p.d + '</span>' +
+        '<span class="block text-sm font-normal opacity-75">' + p.t + (i === todayIdx ? ", hari ini" : "") + '</span></span>' +
+        '<span class="mx-2.5 mt-[7px] block h-[3px] overflow-hidden rounded-sm md:ml-auto md:mt-0 md:mr-0 md:h-1 md:w-14 md:flex-none" style="' + trackStyle + '"><i class="block h-full" style="' + fillStyle + '"></i></span>' +
+        '</button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("#week button"), function(b){
+      b.onclick = function(){ current = +b.dataset.i; render(); };
+    });
+  }
+
+  function renderDay(){
+    var p = PLAN[current], s = state(), t = dayTotals(current, s);
+    $("dayTitle").textContent = p.d;
+    $("daySub").textContent = p.t;
+    $("dayGoal").textContent = p.g + (current === todayIdx ? " Hari ini." : "");
+
+    if(p.rest){
+      $("dayMeta").textContent = "";
+      $("list").innerHTML = '<div class="border-t border-line py-[18px]"><p class="mb-2">Boleh jalan santai 20 menit atau peregangan ringan. Tidak perlu latihan.</p><p>Pastikan makan cukup dan tidur cukup.</p></div>';
+      $("resetBtn").style.display = "none";
+      return;
+    }
+    $("resetBtn").style.display = "";
+    var minutes = Math.round((t.total * 2.4 + 10) / 5) * 5;
+    $("dayMeta").innerHTML = '<b class="text-ink">' + t.done + ' dari ' + t.total + ' set selesai.</b> Total sekitar ' + minutes + ' menit termasuk pemanasan.';
+
+    $("list").innerHTML = p.items.map(function(it, j){
+      var e = EX[it[0]], key = current + "-" + j, n = s.sets[key] || 0, complete = n >= it[1];
+      var dots = "";
+      for(var k = 1; k <= it[1]; k++){
+        var pressed = n >= k;
+        dots += '<button class="set h-11 w-11 cursor-pointer rounded-lg border-2 text-lg font-bold sm:h-12 sm:w-12 ' +
+          (pressed ? "border-accent bg-accent text-onaccent" : "border-ink text-ink") +
+          '" data-key="' + key + '" data-n="' + k + '" aria-pressed="' + pressed + '" aria-label="Set ' + k + '">' + k + '</button>';
+      }
+      return '<article class="border-t border-line py-[18px]">' +
+        '<div class="flex items-start justify-between gap-3.5">' +
+          '<h3 class="text-[21px] font-bold leading-tight w88 ' + (complete ? "text-muted" : "") + '">' + e.n + (complete ? ICON.check : "") + '</h3>' +
+          '<div class="flex-none text-right"><b class="block whitespace-nowrap text-[38px] font-extrabold leading-none w68">' + it[1] + '×' + it[2] + '</b>' +
+          '<small class="mt-0.5 block text-[13px] text-muted">' + (it[3] || "set × repetisi") + '</small></div>' +
+        '</div>' +
+        '<dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-[15px]">' +
+          '<dt class="text-muted">Otot utama</dt><dd class="font-bold">' + e.main + '</dd>' +
+          '<dt class="text-muted">Ikut bekerja</dt><dd>' + e.sec + '</dd>' +
+        '</dl>' +
+        '<div class="mt-3.5 flex items-center justify-between gap-2">' +
+          '<div class="flex gap-2" role="group" aria-label="Tandai set selesai">' + dots + '</div>' +
+          '<div class="flex gap-0.5">' +
+            '<a href="' + yt(e.q) + '" target="_blank" rel="noopener" title="Video tutorial" aria-label="Buka video tutorial ' + e.n + '" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-accent hover:bg-tint">' + ICON.play + '</a>' +
+            '<button type="button" class="tipbtn inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-accent hover:bg-tint" title="Cara melakukan" aria-label="Lihat cara melakukan ' + e.n + '" aria-expanded="false">' + ICON.info + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<p class="tip mt-2 hidden border-l-[3px] border-accent pl-3 text-[15px]">' + e.tip + '</p>' +
+      '</article>';
+    }).join("");
+
+    Array.prototype.forEach.call(document.querySelectorAll(".set"), function(b){
+      b.onclick = function(){
+        var st = state(), key = b.dataset.key, k = +b.dataset.n, cur = st.sets[key] || 0;
+        var marking = k > cur;
+        st.sets[key] = marking ? k : k - 1;
+        save(st);
+        render();
+        if(marking){
+          var all = dayTotals(current, st);
+          if(all.done < all.total) startRest(60); else stopRest();
+        }
+      };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".tipbtn"), function(b){
+      b.onclick = function(){
+        var tip = b.closest("article").querySelector(".tip");
+        var open = tip.classList.toggle("hidden") === false;
+        b.setAttribute("aria-expanded", open);
+        b.style.background = open ? "var(--tint)" : "";
+      };
+    });
+  }
+
+  function render(){ renderWeek(); renderDay(); }
+
+  $("resetBtn").onclick = function(){
+    var st = state();
+    Object.keys(st.sets).forEach(function(k){ if(k.indexOf(current + "-") === 0) delete st.sets[k]; });
+    save(st); stopRest(); render();
+  };
+
+  // Timer istirahat
+  var timer = null, left = 0, hideT = null;
+  function fmt(n){ return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); }
+  function startRest(sec){
+    clearInterval(timer); clearTimeout(hideT);
+    left = sec;
+    $("restLbl").textContent = "Istirahat";
+    $("restTime").textContent = fmt(left);
+    $("rest").hidden = false;
+    timer = setInterval(function(){
+      left--;
+      if(left <= 0){
+        clearInterval(timer);
+        $("restLbl").textContent = "Lanjut ke set berikutnya";
+        $("restTime").textContent = "0:00";
+        try{ if(navigator.vibrate) navigator.vibrate([250,120,250]); }catch(e){}
+        hideT = setTimeout(stopRest, 6000);
+      } else {
+        $("restTime").textContent = fmt(left);
+      }
+    }, 1000);
+  }
+  function stopRest(){ clearInterval(timer); clearTimeout(hideT); $("rest").hidden = true; }
+  $("restSkip").onclick = stopRest;
+
+  // Navigasi halaman (tab atas di desktop, bar bawah di HP)
+  Array.prototype.forEach.call(document.querySelectorAll("[data-page]"), function(b){
+    b.onclick = function(){
+      var page = b.dataset.page;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-page]"), function(x){
+        if(x.dataset.page === page) x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current");
+      });
+      $("page-jadwal").hidden = page !== "jadwal";
+      $("page-panduan").hidden = page !== "panduan";
+      if(page !== "jadwal") stopRest();
+      window.scrollTo(0, 0);
+    };
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
