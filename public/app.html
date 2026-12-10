@@ -310,6 +310,22 @@
     .feedback-particles i:nth-child(5) { --x: 0px; --y: -34px; --turn: 25deg; background: #e3a72f; }
     .feedback-particles i:nth-child(6) { --x: 5px; --y: 34px; --turn: -60deg; background: #e36d82; }
     .progress-feedback.is-finish .feedback-particles i { animation: feedback-particle .72s ease-out both; }
+    .confetti-layer {
+      position: fixed;
+      z-index: 45;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .confetti-piece {
+      position: absolute;
+      top: -14px;
+      display: block;
+      border-radius: 2px;
+      opacity: 0;
+      animation: confetti-fall var(--duration) cubic-bezier(.2, .65, .35, 1) var(--delay) forwards;
+      will-change: transform, opacity;
+    }
     @keyframes feedback-in {
       to { opacity: 1; transform: translate(-50%, 0) scale(1); }
     }
@@ -319,6 +335,10 @@
     @keyframes feedback-particle {
       20% { opacity: 1; }
       100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--turn)); }
+    }
+    @keyframes confetti-fall {
+      10% { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin)); }
     }
     .exercise-actions { display: flex; flex: 0 0 auto; gap: 2px; }
     .icon-button {
@@ -573,6 +593,7 @@
     <span id="feedbackText"></span>
     <span class="feedback-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
   </div>
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
 
   <nav class="bottom-nav" aria-label="Halaman">
     <button class="nav-button" data-page="jadwal" aria-current="page">Jadwal</button>
@@ -627,6 +648,7 @@
       var memoryState = {};
       var feedbackTimer = null;
       var feedbackHideTimer = null;
+      var confettiClearTimer = null;
       var todayIndex = (new Date().getDay() + 6) % 7;
       var currentDay = todayIndex;
       var $ = function (id) { return document.getElementById(id); };
@@ -675,7 +697,10 @@
         $("feedbackText").textContent = messages[percent];
         void feedback.offsetWidth;
         feedback.classList.add("is-visible");
-        if (percent === 100) feedback.classList.add("is-finish");
+        if (percent === 100) {
+          feedback.classList.add("is-finish");
+          launchConfetti();
+        }
         feedbackTimer = setTimeout(function () {
           feedback.classList.remove("is-visible", "is-finish");
           feedback.classList.add("is-hiding");
@@ -684,6 +709,31 @@
             feedback.classList.remove("is-hiding");
           }, 180);
         }, percent === 100 ? 3200 : 2200);
+      }
+
+      function launchConfetti() {
+        var layer = $("confettiLayer");
+        var colors = ["#2A3FFF", "#E3A72F", "#E36D82", "#5DAE92", "#8C9AFF"];
+        layer.textContent = "";
+        clearTimeout(confettiClearTimer);
+
+        for (var index = 0; index < 42; index++) {
+          var piece = document.createElement("i");
+          piece.className = "confetti-piece";
+          piece.style.left = Math.round(Math.random() * 100) + "%";
+          piece.style.width = Math.round(5 + Math.random() * 5) + "px";
+          piece.style.height = Math.round(7 + Math.random() * 7) + "px";
+          piece.style.backgroundColor = colors[index % colors.length];
+          piece.style.setProperty("--drift", Math.round(Math.random() * 180 - 90) + "px");
+          piece.style.setProperty("--spin", Math.round(Math.random() * 720 - 360) + "deg");
+          piece.style.setProperty("--duration", (1.5 + Math.random() * 0.7) + "s");
+          piece.style.setProperty("--delay", (Math.random() * 0.25) + "s");
+          layer.appendChild(piece);
+        }
+
+        confettiClearTimer = setTimeout(function () {
+          layer.textContent = "";
+        }, 2800);
       }
 
       function renderWeek() {
