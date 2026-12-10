@@ -9,7 +9,8 @@ login creates a signed, HTTP-only session cookie that expires after seven days.
 1. Import this GitHub repository into Vercel and deploy it as a Next.js project.
    Visit the Vercel URL; `/login.html` is the only public app page.
 2. In Vercel Project Settings > Environment Variables, set:
-   - `APP_PIN`: a private numeric PIN with at least 12 digits.
+   - `APP_PIN`: a private four-digit numeric PIN. Four-digit PINs are weak;
+     keep the Vercel Firewall rate limit enabled.
    - `SESSION_SECRET`: a private random value of at least 32 bytes. Generate
      one locally with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`.
 3. In Vercel Firewall, add a rate-limit rule for `Request Path` equals

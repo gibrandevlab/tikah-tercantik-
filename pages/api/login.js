@@ -5,7 +5,6 @@ const {
   createSessionToken,
 } = require("../../lib/session");
 
-const MIN_PIN_LENGTH = 12;
 const MIN_SESSION_SECRET_LENGTH = 32;
 
 function respond(res, status, error) {
@@ -41,8 +40,7 @@ export default function login(req, res) {
   const sessionSecret = process.env.SESSION_SECRET;
   if (
     typeof appPin !== "string" ||
-    !/^\d+$/.test(appPin) ||
-    appPin.length < MIN_PIN_LENGTH ||
+    !/^\d{4}$/.test(appPin) ||
     typeof sessionSecret !== "string" ||
     Buffer.byteLength(sessionSecret) < MIN_SESSION_SECRET_LENGTH
   ) {
