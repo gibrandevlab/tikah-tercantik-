@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A3FFF">
+<title>Jadwal Latihan Gibran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: 'var(--paper)', ink: 'var(--ink)', muted: 'var(--muted)', line: 'var(--line)',
+          accent: 'var(--accent)', tint: 'var(--tint)', onaccent: 'var(--on-accent)'
+        },
+        fontFamily: { sans: ['Archivo', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'] }
+      }
+    }
+  };
+</script>
+<style>
+  :root{
+    --paper:#EEF0F4; --ink:#0E1B3D; --muted:#566079; --line:#CBD0DC;
+    --accent:#2A3FFF; --tint:#DCE1FF; --on-accent:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0D1326; --ink:#EAEEFA; --muted:#9AA4C0; --line:#2A3250;
+      --accent:#8C9AFF; --tint:#1E2750; --on-accent:#0D1326;
+    }
+  }
+  body{background:var(--paper);color:var(--ink);-webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .w68{font-stretch:68%}
+  .w72{font-stretch:72%}
+  .w88{font-stretch:88%}
+  .sec{border-top:1px solid var(--line);margin-top:22px;padding-top:16px}
+  .sec ul{list-style:disc;padding-left:20px;margin:0}
+  .sec li{margin:6px 0}
+  .sec p{margin:0}
+  .sec p + p{margin-top:10px}
+  .h2{font-size:30px;font-weight:800;line-height:1.05;margin:28px 0 0;font-stretch:72%}
+  .tbl{width:100%;border-collapse:collapse;font-size:15px}
+  .tbl td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl td:first-child{width:92px;font-weight:700;white-space:nowrap;padding-right:12px}
+  .tbl td.r{text-align:right;white-space:nowrap;padding-left:10px}
+  .meal{padding:14px 0;border-top:1px solid var(--line)}
+  .meal:first-child{border-top:0;padding-top:0}
+  .meal-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .meal-top b{font-size:19px;font-stretch:88%}
+  .meal-top span{font-size:14px;color:var(--muted);white-space:nowrap}
+  .meal p{margin:4px 0 0;font-size:15px}
+</style>
+</head>
+<body class="font-sans text-base leading-normal">
+
+<header>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 text-sm text-muted md:px-8 md:py-5">
+    <span class="font-bold text-ink">Jadwal latihan Gibran</span>
+    <nav class="hidden gap-7 md:flex" aria-label="Halaman">
+      <button data-page="jadwal" aria-current="page" class="-mb-0.5 cursor-pointer border-b-[3px] border-transparent px-0.5 py-1.5 text-base font-bold text-muted aria-[current=page]:border-accent aria-[current=page]:text-accent">Jadwal</button>
+      <button data-page="menu" class="-mb-0.5 cursor-pointer border-b-[3px] border-transparent px-0.5 py-1.5 text-base font-bold text-muted aria-[current=page]:border-accent aria-[current=page]:text-accent">Menu</button>
+      <button data-page="panduan" class="-mb-0.5 cursor-pointer border-b-[3px] border-transparent px-0.5 py-1.5 text-base font-bold text-muted aria-[current=page]:border-accent aria-[current=page]:text-accent">Panduan</button>
+    </nav>
+    <a href="/pilih.html" class="text-muted hover:text-accent" aria-label="Ganti ke profil lain">Ganti profil</a>
+  </div>
+</header>
+
+<div class="mx-auto max-w-6xl px-5 pb-44 md:px-8 md:pb-20">
+
+  <!-- JADWAL -->
+  <div id="page-jadwal">
+    <div class="md:grid md:grid-cols-[250px_1fr] md:items-start md:gap-12 lg:grid-cols-[280px_1fr]">
+      <aside class="md:sticky md:top-6">
+        <div id="week" class="grid grid-cols-7 gap-[5px] md:grid-cols-1 md:gap-2" role="tablist" aria-label="Pilih hari"></div>
+      </aside>
+      <main>
+        <h1 id="dayTitle" class="mt-6 text-[clamp(46px,15vw,68px)] font-extrabold leading-none tracking-[-0.01em] w68 md:mt-0 md:text-[76px]"></h1>
+        <p id="daySub" class="mt-1 text-[19px] font-semibold"></p>
+        <p id="dayGoal" class="text-muted"></p>
+        <p id="dayMeta" class="mt-3.5 text-sm text-muted"></p>
+        <div id="list" class="mt-5 lg:grid lg:grid-cols-2 lg:gap-x-12"></div>
+        <button id="resetBtn" class="mt-4 cursor-pointer py-2.5 text-sm text-muted underline underline-offset-4">Hapus centang hari ini</button>
+      </main>
+    </div>
+  </div>
+
+  <!-- MENU MAKAN -->
+  <div id="page-menu" hidden>
+    <div class="md:grid md:grid-cols-2 md:gap-x-16">
+      <div>
+        <h2 class="h2" style="margin-top:8px">Jatah harian: 2200 kalori</h2>
+        <div class="sec">
+          <table class="tbl">
+            <tr><td>Protein</td><td>150 g</td><td class="r">600 kalori</td></tr>
+            <tr><td>Lemak</td><td>sekitar 65 g</td><td class="r">585 kalori</td></tr>
+            <tr><td>Karbo</td><td>sekitar 250 g</td><td class="r">1000 kalori</td></tr>
+          </table>
+          <p style="margin-top:12px">Dihitung dari kebutuhan harian 2700 kalori dikurangi 500. Karbo (nasi) adalah pengaturnya: 50 gram nasi matang sekitar 65 kalori.</p>
+        </div>
+
+        <h2 class="h2">Contoh sehari</h2>
+        <div class="sec">
+          <div class="meal">
+            <div class="meal-top"><b>Sarapan</b><span>480 kalori · 27 g protein</span></div>
+            <p>2 telur utuh dan 3 putih telur dadar, nasi 150 g, tumis sayur.</p>
+          </div>
+          <div class="meal">
+            <div class="meal-top"><b>Makan siang</b><span>680 kalori · 50 g protein</span></div>
+            <p>Dada ayam 150 g, nasi 200 g, sayur 150 g, 1 buah, 1 sdt minyak.</p>
+          </div>
+          <div class="meal">
+            <div class="meal-top"><b>Camilan 17.00</b><span>285 kalori · 31 g protein</span></div>
+            <p>1 scoop whey dengan air, 1 pisang, 1 telur rebus.</p>
+          </div>
+          <div class="meal">
+            <div class="meal-top"><b>Makan malam</b><span>710 kalori · 53 g protein</span></div>
+            <p>Ikan 150 g, tempe 100 g, nasi 200 g, sayur 200 g, 1 sdt minyak.</p>
+          </div>
+          <p style="margin-top:6px"><b>Total sekitar 2150 kalori dan 155 sampai 160 g protein.</b></p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h2 md:!mt-2">Rotasi lauk seminggu</h2>
+        <div class="sec">
+          <p>Nasi, sayur, dan porsi sama seperti contoh sehari. Yang diganti hanya lauknya.</p>
+          <table class="tbl" style="margin-top:10px">
+            <tr><td>Senin</td><td>Dada ayam panggang</td><td>Ikan dori + tempe</td></tr>
+            <tr><td>Selasa</td><td>Udang tumis + tahu</td><td>Ayam suwir + tempe</td></tr>
+            <tr><td>Rabu</td><td>Daging sapi giling tanpa lemak</td><td>Tongkol atau tuna + tahu</td></tr>
+            <tr><td>Kamis</td><td>Dada ayam</td><td>3 telur + tempe</td></tr>
+            <tr><td>Jumat</td><td>Ikan panggang</td><td>Dada ayam</td></tr>
+            <tr><td>Sabtu</td><td>Daging sapi giling tanpa lemak</td><td>Udang + tahu</td></tr>
+            <tr><td>Minggu</td><td>Dada ayam</td><td>Ikan + tempe</td></tr>
+          </table>
+          <p style="margin-top:8px;font-size:14px" class="text-muted">Kolom kiri makan siang, kolom kanan makan malam.</p>
+        </div>
+
+        <h2 class="h2">Sumber protein</h2>
+        <div class="sec">
+          <table class="tbl">
+            <tr><td>Dada ayam</td><td>150 g matang</td><td class="r">45 g · 250 kal</td></tr>
+            <tr><td>Whey</td><td>1 scoop</td><td class="r">24 g · 120 kal</td></tr>
+            <tr><td>Ikan</td><td>150 g</td><td class="r">30 g · 160 kal</td></tr>
+            <tr><td>Udang</td><td>100 g</td><td class="r">24 g · 100 kal</td></tr>
+            <tr><td>Telur</td><td>1 butir</td><td class="r">6 g · 75 kal</td></tr>
+            <tr><td>Putih telur</td><td>1 butir</td><td class="r">3,5 g · 17 kal</td></tr>
+            <tr><td>Tempe</td><td>100 g</td><td class="r">19 g · 190 kal</td></tr>
+            <tr><td>Tahu putih</td><td>100 g</td><td class="r">8 g · 80 kal</td></tr>
+          </table>
+          <p style="margin-top:8px;font-size:14px" class="text-muted">Angka perkiraan, beda tiap merek.</p>
+        </div>
+
+        <h2 class="h2">Penyesuaian</h2>
+        <div class="sec">
+          <ul>
+            <li>Timbang badan seminggu sekali. Kalau 2 sampai 3 minggu berat tidak turun, kurangi sekitar 100 sampai 150 kalori, misalnya nasi malam jadi 150 g.</li>
+            <li>Jangan turun di bawah sekitar 2000 kalori per hari.</li>
+            <li>Di hari libur latihan, makan tetap sama.</li>
+            <li>Masak dengan cara rebus, kukus, panggang, atau tumis dengan sedikit minyak.</li>
+            <li>Bagi protein rata, sekitar 30 sampai 40 gram per kali makan.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANDUAN -->
+  <div id="page-panduan" hidden>
+    <div class="md:grid md:grid-cols-2 md:gap-x-16">
+      <div>
+        <h2 class="h2" style="margin-top:8px">Aturan tiap sesi</h2>
+        <div class="sec">
+          <ul>
+            <li>Pemanasan 5 menit: jalan di tempat, putar bahu dan pinggul, 10 glute bridge ringan. Set pertama tiap gerakan dibuat lebih ringan.</li>
+            <li>Istirahat antar set 60 sampai 90 detik. Timer 75 detik jalan otomatis saat kamu menandai satu set.</li>
+            <li>Turun pelan sekitar 3 detik, tahan 1 sampai 2 detik saat otot terasa kencang.</li>
+            <li>Pendinginan 5 menit: regangkan paha, pantat, dada, dan punggung.</li>
+            <li>Pilih beban yang membuat 2 repetisi terakhir terasa berat.</li>
+          </ul>
+        </div>
+
+        <h2 class="h2">Jaga lutut</h2>
+        <div class="sec">
+          <ul>
+            <li>Squat hanya sampai paha kira-kira sejajar kursi. Jangan lebih dalam.</li>
+            <li>Lutut searah jari kaki, jangan masuk ke dalam.</li>
+            <li>Belum ada lunge, lompat, atau lari. Itu bukan bagian program ini.</li>
+            <li>Nyeri lebih dari 3 dari 10, atau terasa tajam: hentikan gerakan itu dan lanjut ke gerakan berikutnya.</li>
+            <li>Kalau nyeri lutut sering muncul, periksa ke dokter atau fisioterapis.</li>
+          </ul>
+        </div>
+
+        <h2 class="h2">Cara menaikkan beban</h2>
+        <div class="sec">
+          <p>Total beban hanya 20 kg, jadi kenaikannya lewat teknik:</p>
+          <ul style="margin-top:8px">
+            <li>Capai batas atas repetisi di semua set, misalnya 12 di rentang 10 sampai 12.</li>
+            <li>Perlambat gerakan: turun 3 detik, tahan 1 sampai 2 detik.</li>
+            <li>Pindah ke versi satu tangan atau satu kaki.</li>
+            <li>Tambah 1 set.</li>
+          </ul>
+          <p style="margin-top:10px">Jadwal ini dibuat dengan asumsi dumbel bisa dibagi 2 × 10 kg. Untuk lateral raise dan curl, pakai beban yang lebih kecil dari itu kalau terlalu berat. Kalau dumbelnya hanya bisa dipakai sebagai satu beban dua tangan, gunakan versi satu dumbel (goblet, pullover, floor press dua tangan).</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h2 md:!mt-2">Makan menentukan hasilnya</h2>
+        <div class="sec">
+          <ul>
+            <li>Target makan sekitar 2200 kalori per hari (kebutuhan 2700 dikurangi 500). Contoh menunya ada di tab Menu.</li>
+            <li>Protein sekitar 150 gram per hari: ayam, telur, ikan, tahu, tempe, whey.</li>
+            <li>Tinggalkan minuman manis dan gorengan. Banyak sayur dan air putih.</li>
+            <li>Tidur 7 sampai 9 jam.</li>
+          </ul>
+        </div>
+
+        <h2 class="h2">Kardio ramah lutut</h2>
+        <div class="sec">
+          <ul>
+            <li>Jalan cepat 30 sampai 45 menit setiap hari. Boleh dipecah jadi 2 atau 3 kali.</li>
+            <li>Kalau punya sepeda statis atau akses renang, itu lebih ringan untuk lutut.</li>
+            <li>Hindari lari, lompat tali, dan burpee.</li>
+          </ul>
+        </div>
+
+        <h2 class="h2">Jam latihan yang disarankan</h2>
+        <div class="sec">
+          <table class="tbl">
+            <tr><td>06.00</td><td>Bangun, mandi, sarapan berprotein.</td></tr>
+            <tr><td>12.00</td><td>Makan siang, lalu jalan 15 sampai 20 menit.</td></tr>
+            <tr><td>17.00</td><td>Pulang, istirahat, camilan kecil (pisang atau telur rebus).</td></tr>
+            <tr><td>17.45</td><td><b>Latihan</b> sekitar 50 menit.</td></tr>
+            <tr><td>19.00</td><td>Mandi, lalu makan malam berprotein dan banyak sayur.</td></tr>
+            <tr><td>20.00</td><td>Jalan santai 15 sampai 20 menit.</td></tr>
+            <tr><td>22.00</td><td>Tidur.</td></tr>
+          </table>
+          <p style="margin-top:12px">Kalau lembur, ambil versi singkat: 3 gerakan utama hari itu, masing-masing 3 set.</p>
+        </div>
+
+        <h2 class="h2">Harapan realistis</h2>
+        <div class="sec">
+          <ul>
+            <li>Turun 0,5 sampai 1 kg per minggu.</li>
+            <li>Perut mulai terlihat kotak-kotak kira-kira di berat 80 sampai 85 kg, sekitar 10 sampai 14 bulan.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Timer istirahat -->
+<div id="rest" hidden role="status" aria-live="polite"
+     class="fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-20 bg-accent text-onaccent md:inset-x-auto md:bottom-6 md:right-6 md:w-96 md:overflow-hidden md:rounded-xl md:shadow-2xl">
+  <div class="mx-auto flex max-w-6xl items-center gap-4 px-5 py-2.5 md:px-5 md:py-3">
+    <span id="restLbl" class="flex-1 font-semibold">Istirahat</span>
+    <span id="restTime" class="min-w-[70px] text-right text-[34px] font-extrabold leading-none w68">1:15</span>
+    <button id="restSkip" class="cursor-pointer rounded-lg border-2 border-current px-3.5 py-2 font-bold">Lewati</button>
+  </div>
+</div>
+
+<!-- Navigasi bawah (HP) -->
+<nav class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Halaman">
+  <div class="grid grid-cols-3">
+    <button data-page="jadwal" aria-current="page" class="-mt-px h-14 cursor-pointer border-t-[3px] border-transparent font-bold text-muted aria-[current=page]:border-accent aria-[current=page]:text-accent">Jadwal</button>
+    <button data-page="menu" class="-mt-px h-14 cursor-pointer border-t-[3px] border-transparent font-bold text-muted aria-[current=page]:border-accent aria-[current=page]:text-accent">Menu</button>
+    <button data-page="panduan" class="-mt-px h-14 cursor-pointer border-t-[3px] border-transparent font-bold text-muted aria-[current=page]:border-accent aria-[current=page]:text-accent">Panduan</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var yt = function(q){ return "https://www.youtube.com/results?search_query=" + encodeURIComponent(q); };
+
+  // Ikon Heroicons (outline)
+  var ICON = {
+    play: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-7 w-7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z"/></svg>',
+    info: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-7 w-7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"/></svg>',
+    check: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="ml-1.5 inline h-5 w-5 align-[-3px] text-accent" role="img" aria-label="Selesai"><title>Selesai</title><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>'
+  };
+
+  var EX = {
+    fpress:   {n:"Floor press", tip:"Telentang, lutut ditekuk. Turunkan dumbel ke samping dada sampai siku hampir menyentuh lantai, lalu dorong lurus ke atas. Turun 3 detik.", q:"dumbbell floor press tutorial"},
+    pushinc:  {n:"Push-up tangan di sofa atau meja", tip:"Letakkan tangan di tepi sofa atau meja yang kokoh. Badan lurus dari kepala sampai tumit, turun sampai dada mendekati tepi, lalu dorong. Makin tinggi tumpuan, makin ringan.", q:"incline push up proper form tutorial"},
+    fly:      {n:"Floor fly", tip:"Telentang, lutut ditekuk. Siku sedikit menekuk, buka kedua lengan lebar ke samping dengan busur besar sampai hampir menyentuh lantai, lalu satukan lagi di atas dada. Turun 3 detik.", q:"dumbbell floor fly tutorial"},
+    pullover: {n:"Dumbbell pullover", tip:"Telentang, lutut ditekuk. Pegang dumbel di atas dada dengan siku sedikit menekuk. Turunkan ke belakang kepala dengan lengan hampir lurus sampai dada dan sisi punggung terasa meregang, lalu tarik kembali. Turun 3 detik.", q:"dumbbell pullover on floor tutorial"},
+    triext:   {n:"Triceps extension dua tangan", tip:"Duduk tegak di kursi. Pegang satu dumbel dengan dua tangan di belakang kepala, siku menghadap ke depan. Luruskan lengan ke atas, lalu turunkan pelan 3 detik.", q:"seated overhead dumbbell triceps extension tutorial"},
+    plank:    {n:"Plank", tip:"Perut kencang, pinggul sejajar badan. Jangan biarkan pinggul turun atau naik. Kalau terlalu berat, tumpu pada lutut.", q:"plank proper form tutorial"},
+
+    boxsquat: {n:"Box squat ke kursi (goblet)", tip:"Pakai kursi kokoh yang tidak licin di belakang kamu. Pegang dumbel di depan dada. Duduk pelan sampai pantat menyentuh kursi, lutut searah jari kaki, lalu berdiri tanpa menghentak. Kalau lutut nyeri, pakai kursi yang lebih tinggi.", q:"goblet box squat to chair tutorial"},
+    rdl:      {n:"RDL (Romanian deadlift)", tip:"Lutut sedikit menekuk dan tetap. Dorong pinggul ke belakang, punggung lurus, dumbel dekat kaki. Rasakan tarikan di paha belakang. Turun 3 detik.", q:"dumbbell romanian deadlift form tutorial"},
+    hipthrust:{n:"Hip thrust", tip:"Sandarkan punggung atas di sofa atau kasur, dumbel di atas pinggul. Dorong pinggul ke atas sampai badan lurus dari bahu ke lutut, tahan 1 detik, turun pelan.", q:"dumbbell hip thrust on couch tutorial"},
+    calf:     {n:"Calf raise di ujung anak tangga", tip:"Berpegangan pada dinding. Ujung kaki di tepi anak tangga, naik setinggi mungkin, tahan 1 detik, turun pelan 3 detik sampai tumit di bawah anak tangga.", q:"standing calf raise on step tutorial"},
+    dead:     {n:"Dead bug", tip:"Punggung bawah tetap menempel lantai. Gerakkan tangan dan kaki yang berlawanan, pelan.", q:"dead bug exercise tutorial"},
+    revcrunch:{n:"Reverse crunch", tip:"Telentang, lutut ditekuk 90 derajat. Angkat pinggul sedikit dari lantai dengan tenaga perut, jangan mengayun. Turun pelan.", q:"reverse crunch proper form tutorial"},
+
+    ohp:      {n:"Overhead press (duduk)", tip:"Duduk tegak di kursi, punggung tegak. Dorong dumbel dari samping bahu lurus ke atas, lalu turunkan pelan 3 detik. Jangan melengkungkan punggung bawah.", q:"seated dumbbell shoulder press tutorial"},
+    lateral:  {n:"Lateral raise", tip:"Siku sedikit menekuk. Angkat kedua lengan ke samping sampai setinggi bahu, turun pelan 3 detik. Pakai beban ringan dan jangan mengayun.", q:"dumbbell lateral raise proper form tutorial"},
+    reardelt: {n:"Rear delt raise (membungkuk)", tip:"Duduk di tepi kursi atau membungkuk dari pinggul, punggung lurus. Angkat lengan ke samping dengan siku sedikit menekuk, jepit tulang belikat. Turun pelan.", q:"bent over rear delt raise dumbbell tutorial"},
+    curl:     {n:"Dumbbell curl", tip:"Siku menempel di badan. Angkat, lalu turunkan pelan selama 3 detik.", q:"dumbbell bicep curl proper form tutorial"},
+    hammer:   {n:"Hammer curl", tip:"Telapak tangan saling berhadapan seperti memegang palu. Siku menempel badan, angkat dan turunkan pelan.", q:"dumbbell hammer curl tutorial"},
+    revcurl:  {n:"Reverse curl", tip:"Telapak tangan menghadap ke bawah. Angkat pelan dengan beban ringan, siku menempel badan.", q:"dumbbell reverse curl tutorial"},
+    twist:    {n:"Russian twist (kaki di lantai)", tip:"Duduk, badan condong sedikit ke belakang, kaki tetap di lantai. Putar badan ke kiri dan kanan sambil memegang dumbel di depan dada. Hitung satu putaran kiri-kanan sebagai satu kali.", q:"russian twist feet on floor tutorial"},
+
+    oarow:    {n:"One-arm row", tip:"Satu tangan bertumpu di kursi atau kasur, punggung lurus. Tarik dumbel ke arah pinggang, jepit tulang belikat, turun pelan. Selesaikan satu sisi dulu.", q:"one arm dumbbell row tutorial"},
+    row:      {n:"Bent-over row dua dumbel", tip:"Membungkuk dari pinggul dengan lutut sedikit menekuk, punggung lurus. Tarik kedua dumbel ke arah pinggang, jepit tulang belikat, turun pelan.", q:"bent over dumbbell row tutorial"},
+    shrug:    {n:"Shrug", tip:"Berdiri tegak, dumbel di samping badan. Angkat bahu ke arah telinga, tahan 1 detik, turun pelan. Jangan memutar bahu.", q:"dumbbell shrug tutorial"},
+    conc:     {n:"Concentration curl", tip:"Duduk, siku menempel di bagian dalam paha. Angkat dumbel pelan sampai bisep kencang, turun 3 detik.", q:"concentration curl tutorial"},
+    wrist:    {n:"Wrist curl", tip:"Duduk, lengan bawah bertumpu di paha dengan telapak menghadap ke atas, pergelangan di tepi lutut. Gulung dumbel ke atas dengan pergelangan tangan, turun pelan.", q:"dumbbell wrist curl tutorial"},
+    sideplank:{n:"Plank samping", tip:"Tumpu pada siku dan sisi kaki, atau pada lutut kalau terlalu berat. Pinggul naik sehingga badan lurus. Selesaikan satu sisi dulu.", q:"side plank proper form tutorial"},
+
+    sumogob:  {n:"Goblet sumo squat ke kursi", tip:"Kaki lebar, ujung kaki sedikit keluar. Pegang dumbel di depan dada. Duduk pelan sampai pantat menyentuh kursi di belakang, lutut searah jari kaki, lalu berdiri.", q:"goblet sumo squat tutorial"},
+    bridge1:  {n:"Single-leg glute bridge", tip:"Telentang, satu kaki lurus ke atas. Dorong pinggul naik dengan kaki yang bertumpu, jaga pinggul tetap rata, tahan 1 detik.", q:"single leg glute bridge tutorial"},
+    rdl1:     {n:"RDL satu kaki", tip:"Satu tangan berpegangan di dinding atau kursi. Badan condong ke depan dari pinggul sambil satu kaki terangkat ke belakang. Turun pelan, jangan menguncikan lutut.", q:"single leg romanian deadlift tutorial"},
+    calf1:    {n:"Calf raise satu kaki", tip:"Berpegangan pada dinding. Satu kaki di tepi anak tangga, naik setinggi mungkin, tahan 1 detik, turun pelan sampai tumit di bawah anak tangga.", q:"single leg calf raise tutorial"},
+    legraise: {n:"Lying leg raise", tip:"Telentang, lutut sedikit menekuk. Angkat kaki sampai tegak lurus, turunkan pelan tanpa menyentuh lantai. Punggung bawah tetap menempel lantai.", q:"lying leg raise tutorial"},
+    crunch:   {n:"Crunch dengan dumbel di dada", tip:"Telentang, lutut ditekuk, dumbel di dada. Angkat bahu dari lantai dengan tenaga perut, jangan menarik leher. Turun pelan.", q:"weighted crunch tutorial"}
+  };
+
+  // [id, jumlah set, repetisi, satuan]
+  var PLAN = [
+    {k:"Sen", d:"Senin",  t:"Dada dan trisep", items:[["fpress",4,"10–12",""],["pushinc",4,"8–15",""],["fly",3,"12–15",""],["pullover",3,"12",""],["triext",3,"12–15",""],["plank",3,"30–45","detik"]]},
+    {k:"Sel", d:"Selasa", t:"Kaki A dan perut", items:[["boxsquat",4,"10–12",""],["rdl",4,"10–12",""],["hipthrust",4,"12–15",""],["calf",4,"15–20",""],["dead",3,"10","per sisi"],["revcrunch",3,"12–15",""]]},
+    {k:"Rab", d:"Rabu",   t:"Bahu dan lengan", items:[["ohp",4,"8–12",""],["lateral",4,"12–20",""],["reardelt",3,"15",""],["curl",3,"10–12",""],["hammer",3,"12",""],["revcurl",2,"15",""],["twist",2,"20",""]]},
+    {k:"Kam", d:"Kamis",  t:"Punggung dan bisep", items:[["oarow",4,"10–12","per sisi"],["row",4,"10–12",""],["shrug",3,"15",""],["reardelt",3,"15",""],["conc",3,"12",""],["wrist",2,"20",""],["sideplank",3,"30","detik per sisi"]]},
+    {k:"Jum", d:"Jumat",  t:"Kaki B dan perut", items:[["sumogob",4,"10–12",""],["bridge1",3,"12","per kaki"],["rdl1",3,"10","per kaki"],["calf1",4,"12–15","per kaki"],["legraise",3,"10–15",""],["crunch",3,"15",""]]},
+    {k:"Sab", d:"Sabtu",  t:"Pump atas", items:[["lateral",4,"15–20",""],["pushinc",3,"maks","hampir gagal"],["curl",3,"15",""],["triext",3,"15",""],["fpress",3,"15",""],["hammer",2,"15",""],["plank",3,"45","detik"]]},
+    {k:"Min", d:"Minggu", t:"Istirahat", rest:true, items:[]}
+  ];
+
+  var KEY = "jadwal-latihan-gibran-v1";
+  var mem = {};
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY) || "{}"); }catch(e){ return mem; } }
+  function save(s){ mem = s; try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+
+  function weekId(){
+    var d = new Date(), t = new Date(d.getFullYear(),0,1);
+    return d.getFullYear() + "-" + Math.ceil((((d - t)/86400000) + t.getDay() + 1)/7);
+  }
+  function state(){
+    var s = load();
+    if(s.week !== weekId() || !s.sets) return {week:weekId(), sets:{}};
+    return s;
+  }
+
+  var todayIdx = (new Date().getDay() + 6) % 7;
+  var current = todayIdx;
+  var $ = function(id){ return document.getElementById(id); };
+
+  function dayTotals(i, s){
+    var total = 0, done = 0;
+    PLAN[i].items.forEach(function(it, j){
+      total += it[1];
+      done += Math.min(it[1], s.sets[i + "-" + j] || 0);
+    });
+    return {total:total, done:done};
+  }
+
+  function renderWeek(){
+    var s = state();
+    $("week").innerHTML = PLAN.map(function(p, i){
+      var t = dayTotals(i, s);
+      var pct = t.total ? Math.round(t.done / t.total * 100) : 0;
+      var on = i === current;
+      var cls = "w-full cursor-pointer rounded-md py-2 text-center text-sm font-bold md:flex md:items-center md:gap-3 md:rounded-lg md:px-4 md:py-3 md:text-left " +
+        (on ? "wd border border-ink bg-ink text-paper" : (i === todayIdx ? "wd border-2 border-accent text-ink" : "wd border border-line text-ink"));
+      var trackStyle = on ? "background:rgba(128,128,128,.45)" : "background:var(--line)";
+      var fillStyle = "width:" + pct + "%;background:" + (on ? "var(--paper)" : "var(--accent)");
+      return '<button class="' + cls + '" role="tab" aria-selected="' + on + '" data-i="' + i + '" aria-label="' + p.d + (i === todayIdx ? ", hari ini" : "") + '">' +
+        '<span class="md:hidden">' + p.k + '</span>' +
+        '<span class="hidden text-left md:block"><span class="block text-base font-bold">' + p.d + '</span>' +
+        '<span class="block text-sm font-normal opacity-75">' + p.t + (i === todayIdx ? ", hari ini" : "") + '</span></span>' +
+        '<span class="mx-2.5 mt-[7px] block h-[3px] overflow-hidden rounded-sm md:ml-auto md:mt-0 md:mr-0 md:h-1 md:w-14 md:flex-none" style="' + trackStyle + '"><i class="block h-full" style="' + fillStyle + '"></i></span>' +
+        '</button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("#week button"), function(b){
+      b.onclick = function(){ current = +b.dataset.i; render(); };
+    });
+  }
+
+  function renderDay(){
+    var p = PLAN[current], s = state(), t = dayTotals(current, s);
+    $("dayTitle").textContent = p.d;
+    $("daySub").textContent = p.t;
+    $("dayGoal").textContent = current === todayIdx ? "Hari ini." : "";
+
+    if(p.rest){
+      $("dayMeta").textContent = "";
+      $("list").innerHTML = '<div class="border-t border-line py-[18px]"><p class="mb-2">Jalan santai sekitar 30 menit. Tidak perlu latihan beban.</p><p>Tetap jaga makan dan tidur.</p></div>';
+      $("resetBtn").style.display = "none";
+      return;
+    }
+    $("resetBtn").style.display = "";
+    var minutes = Math.round((t.total * 2.2 + 8) / 5) * 5;
+    $("dayMeta").innerHTML = '<b class="text-ink">' + t.done + ' dari ' + t.total + ' set selesai.</b> Total sekitar ' + minutes + ' menit termasuk pemanasan. Jalan cepat 30 sampai 45 menit di luar sesi ini.';
+
+    $("list").innerHTML = p.items.map(function(it, j){
+      var e = EX[it[0]], key = current + "-" + j, n = s.sets[key] || 0, complete = n >= it[1];
+      var dots = "";
+      for(var k = 1; k <= it[1]; k++){
+        var pressed = n >= k;
+        dots += '<button class="set h-11 w-11 cursor-pointer rounded-lg border-2 text-lg font-bold sm:h-12 sm:w-12 ' +
+          (pressed ? "border-accent bg-accent text-onaccent" : "border-ink text-ink") +
+          '" data-key="' + key + '" data-n="' + k + '" aria-pressed="' + pressed + '" aria-label="Set ' + k + '">' + k + '</button>';
+      }
+      return '<article class="border-t border-line py-[18px]">' +
+        '<div class="flex items-start justify-between gap-3.5">' +
+          '<h3 class="text-[21px] font-bold leading-tight w88 ' + (complete ? "text-muted" : "") + '">' + e.n + (complete ? ICON.check : "") + '</h3>' +
+          '<div class="flex-none text-right"><b class="block whitespace-nowrap text-[38px] font-extrabold leading-none w68">' + it[1] + '×' + it[2] + '</b>' +
+          '<small class="mt-0.5 block text-[13px] text-muted">' + (it[3] || "set × repetisi") + '</small></div>' +
+        '</div>' +
+        '<div class="mt-3 flex items-center justify-between gap-2">' +
+          '<div class="flex flex-wrap gap-2" role="group" aria-label="Tandai set selesai">' + dots + '</div>' +
+          '<div class="flex gap-0.5">' +
+            '<a href="' + yt(e.q) + '" target="_blank" rel="noopener" title="Video tutorial" aria-label="Buka video tutorial ' + e.n + '" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-accent hover:bg-tint">' + ICON.play + '</a>' +
+            '<button type="button" class="tipbtn inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-accent hover:bg-tint" title="Cara melakukan" aria-label="Lihat cara melakukan ' + e.n + '" aria-expanded="false">' + ICON.info + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<p class="tip mt-2 hidden border-l-[3px] border-accent pl-3 text-[15px]">' + e.tip + '</p>' +
+      '</article>';
+    }).join("");
+
+    Array.prototype.forEach.call(document.querySelectorAll(".set"), function(b){
+      b.onclick = function(){
+        var st = state(), key = b.dataset.key, k = +b.dataset.n, cur = st.sets[key] || 0;
+        var marking = k > cur;
+        st.sets[key] = marking ? k : k - 1;
+        save(st);
+        render();
+        if(marking){
+          var all = dayTotals(current, st);
+          if(all.done < all.total) startRest(75); else stopRest();
+        }
+      };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".tipbtn"), function(b){
+      b.onclick = function(){
+        var tip = b.closest("article").querySelector(".tip");
+        var open = tip.classList.toggle("hidden") === false;
+        b.setAttribute("aria-expanded", open);
+        b.style.background = open ? "var(--tint)" : "";
+      };
+    });
+  }
+
+  function render(){ renderWeek(); renderDay(); }
+
+  $("resetBtn").onclick = function(){
+    var st = state();
+    Object.keys(st.sets).forEach(function(k){ if(k.indexOf(current + "-") === 0) delete st.sets[k]; });
+    save(st); stopRest(); render();
+  };
+
+  // Timer istirahat
+  var timer = null, left = 0, hideT = null;
+  function fmt(n){ return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); }
+  function startRest(sec){
+    clearInterval(timer); clearTimeout(hideT);
+    left = sec;
+    $("restLbl").textContent = "Istirahat";
+    $("restTime").textContent = fmt(left);
+    $("rest").hidden = false;
+    timer = setInterval(function(){
+      left--;
+      if(left <= 0){
+        clearInterval(timer);
+        $("restLbl").textContent = "Lanjut ke set berikutnya";
+        $("restTime").textContent = "0:00";
+        try{ if(navigator.vibrate) navigator.vibrate([250,120,250]); }catch(e){}
+        hideT = setTimeout(stopRest, 6000);
+      } else {
+        $("restTime").textContent = fmt(left);
+      }
+    }, 1000);
+  }
+  function stopRest(){ clearInterval(timer); clearTimeout(hideT); $("rest").hidden = true; }
+  $("restSkip").onclick = stopRest;
+
+  // Navigasi halaman (tab atas di desktop, bar bawah di HP)
+  Array.prototype.forEach.call(document.querySelectorAll("[data-page]"), function(b){
+    b.onclick = function(){
+      var page = b.dataset.page;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-page]"), function(x){
+        if(x.dataset.page === page) x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current");
+      });
+      $("page-jadwal").hidden = page !== "jadwal";
+      $("page-menu").hidden = page !== "menu";
+      $("page-panduan").hidden = page !== "panduan";
+      if(page !== "jadwal") stopRest();
+      window.scrollTo(0, 0);
+    };
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

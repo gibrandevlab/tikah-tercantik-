@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef0f4">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Pilih jadwal latihan Tikah atau Gibran.">
+  <title>Pilih Jadwal - Ruang Olahraga</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --paper: #eef0f4;
+      --surface: #f8f9fc;
+      --ink: #0e1b3d;
+      --muted: #566079;
+      --line: #cbd0dc;
+      --blue: #2a3fff;
+      --blue-tint: #e4e8ff;
+      --rose: #bc5477;
+      --rose-tint: #f8e6ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: max(28px, env(safe-area-inset-top)) 22px max(28px, env(safe-area-inset-bottom));
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 12%, rgb(42 63 255 / 9%), transparent 34%),
+        radial-gradient(ellipse at 90% 86%, rgb(188 84 119 / 10%), transparent 35%),
+        var(--paper);
+    }
+    main { width: min(100%, 900px); }
+    .topline { display: flex; align-items: center; gap: 11px; margin-bottom: clamp(36px, 8vw, 66px); color: var(--muted); font-size: .9rem; font-weight: 700; }
+    .logo {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--ink);
+      color: var(--surface);
+    }
+    .logo svg { width: 22px; height: 22px; }
+    .eyebrow { margin: 0 0 10px; color: var(--blue); font-size: .75rem; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { max-width: 650px; margin: 0; font-size: clamp(2.4rem, 8vw, 5rem); letter-spacing: -.075em; line-height: .98; }
+    .intro { max-width: 520px; margin: 16px 0 0; color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.15rem); line-height: 1.6; }
+    .profiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: clamp(30px, 6vw, 48px); }
+    .profile {
+      position: relative;
+      display: flex;
+      min-height: 250px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: clamp(22px, 4vw, 34px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      box-shadow: 0 12px 32px rgb(14 27 61 / 7%);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .profile::after {
+      position: absolute;
+      right: -48px;
+      bottom: -86px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: var(--profile-tint);
+      content: "";
+      opacity: .8;
+      transition: transform .2s ease;
+    }
+    .profile:hover { transform: translateY(-4px); border-color: var(--profile-color); box-shadow: 0 20px 44px rgb(14 27 61 / 12%); }
+    .profile:hover::after { transform: scale(1.13); }
+    .profile:focus-visible { outline: 3px solid var(--profile-color); outline-offset: 4px; }
+    .profile-tikah { --profile-color: var(--rose); --profile-tint: var(--rose-tint); }
+    .profile-gibran { --profile-color: var(--blue); --profile-tint: var(--blue-tint); }
+    .avatar {
+      z-index: 1;
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      border-radius: 18px;
+      background: var(--profile-tint);
+      color: var(--profile-color);
+      font-size: 1.05rem;
+      font-weight: 850;
+    }
+    .profile-label { z-index: 1; margin-top: auto; padding-top: 40px; color: var(--muted); font-size: .78rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .profile h2 { z-index: 1; margin: 5px 0 0; font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -.06em; line-height: 1; }
+    .profile-desc { z-index: 1; max-width: 260px; margin: 10px 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+    .arrow {
+      z-index: 1;
+      position: absolute;
+      right: 24px;
+      bottom: 25px;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--profile-color);
+      color: #fff;
+      font-size: 1.3rem;
+      transition: transform .18s ease;
+    }
+    .profile:hover .arrow { transform: translateX(3px); }
+    .note { margin: 22px 0 0; color: var(--muted); font-size: .85rem; text-align: center; }
+    @media (max-width: 600px) {
+      body { align-items: start; padding-inline: 18px; }
+      .topline { margin-bottom: 48px; }
+      .profiles { grid-template-columns: 1fr; gap: 13px; margin-top: 28px; }
+      .profile { min-height: 196px; border-radius: 20px; }
+      .profile-label { padding-top: 24px; }
+      .profile-desc { max-width: calc(100% - 34px); }
+      .arrow { right: 20px; bottom: 20px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --paper: #0d1326;
+        --surface: #141d35;
+        --ink: #eaeeFA;
+        --muted: #9aa4c0;
+        --line: #2a3250;
+        --blue: #9aa7ff;
+        --blue-tint: #20294e;
+        --rose: #f08eae;
+        --rose-tint: #3b2637;
+      }
+      .logo { color: #0d1326; }
+      .profile { box-shadow: 0 12px 32px rgb(0 0 0 / 15%); }
+      .arrow { color: #0d1326; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topline">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.5 9.5v5M4 11v2M17.5 9.5v5M20 11v2M6.5 12h11M9 8l3 4-3 4M15 8l-3 4 3 4"/>
+        </svg>
+      </span>
+      Ruang olahraga kalian
+    </div>
+    <p class="eyebrow">Pilih profil</p>
+    <h1>Siapa yang mau latihan hari ini?</h1>
+    <p class="intro">Pilih jadwalmu untuk mulai. Checklist dan progres tiap orang tersimpan sendiri-sendiri.</p>
+
+    <section class="profiles" aria-label="Pilih jadwal latihan">
+      <a class="profile profile-tikah" href="/app.html">
+        <span class="avatar" aria-hidden="true">T</span>
+        <span class="profile-label">Jadwal latihan</span>
+        <h2>Tikah</h2>
+        <p class="profile-desc">Latihan rumahan dan panduan gerakan.</p>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="profile profile-gibran" href="/gibran.html">
+        <span class="avatar" aria-hidden="true">G</span>
+        <span class="profile-label">Jadwal latihan</span>
+        <h2>Gibran</h2>
+        <p class="profile-desc">Jadwal mingguan, panduan, dan menu latihan.</p>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+    <p class="note">Pilih nama untuk membuka jadwal latihannya.</p>
+  </main>
+</body>
+</html>

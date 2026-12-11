@@ -7,7 +7,8 @@ login creates a signed, HTTP-only session cookie that expires after seven days.
 ## Vercel setup
 
 1. Import this GitHub repository into Vercel and deploy it as a Next.js project.
-   Visit the Vercel URL; `/login.html` is the only public app page.
+   Visit the Vercel URL to sign in, then choose Tikah or Gibran from the profile
+   page. `/login.html` is the only public app page.
 2. In Vercel Project Settings > Environment Variables, set:
    - `APP_PIN`: a private four-digit numeric PIN. Four-digit PINs are weak;
      keep the Vercel Firewall rate limit enabled.

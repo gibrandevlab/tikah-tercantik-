@@ -2,15 +2,22 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#2A3FFF">
-  <title>Masuk - Jadwal Olahraga</title>
+  <meta name="color-scheme" content="light dark">
+  <title>Masuk - Ruang Olahraga</title>
   <style>
     :root {
       color-scheme: light;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       color: #0e1b3d;
       background: #eef0f4;
+      --paper: #eef0f4;
+      --surface: #f8f9fc;
+      --ink: #0e1b3d;
+      --muted: #566079;
+      --line: #cbd0dc;
+      --accent: #2a3fff;
     }
     * { box-sizing: border-box; }
     body {
@@ -18,71 +25,195 @@
       margin: 0;
       display: grid;
       place-items: center;
-      padding: 24px;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(ellipse at 18% 12%, rgb(42 63 255 / 12%), transparent 36%),
+        radial-gradient(ellipse at 90% 86%, rgb(177 128 255 / 13%), transparent 34%),
+        var(--paper);
     }
     main {
-      width: min(100%, 380px);
-      padding: 32px;
-      border: 1px solid #cbd0dc;
-      border-radius: 20px;
-      background: #f8f9fc;
-      box-shadow: 0 12px 34px rgb(14 27 61 / 12%);
+      width: min(100%, 440px);
+      padding: clamp(26px, 7vw, 42px);
+      border: 1px solid rgb(203 208 220 / 82%);
+      border-radius: 26px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      box-shadow: 0 24px 70px rgb(14 27 61 / 14%);
+      backdrop-filter: blur(18px);
     }
-    h1 { margin: 0 0 8px; font-size: 1.5rem; }
-    p { margin: 0 0 24px; color: #566079; line-height: 1.5; }
-    label { display: block; margin-bottom: 8px; font-weight: 650; }
-    input, button {
+    .mark {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 28px;
+      place-items: center;
+      border-radius: 16px;
+      background: var(--ink);
+      color: #fff;
+    }
+    .mark svg { width: 25px; height: 25px; }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(1.8rem, 8vw, 2.25rem); letter-spacing: -.055em; line-height: 1.05; }
+    .intro { margin: 12px 0 30px; color: var(--muted); line-height: 1.55; }
+    fieldset { margin: 0; padding: 0; border: 0; }
+    legend { margin-bottom: 12px; font-size: .9rem; font-weight: 750; }
+    .code-inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(9px, 3vw, 14px); }
+    .code-input {
       width: 100%;
-      min-height: 48px;
-      border-radius: 10px;
+      aspect-ratio: 1;
+      max-height: 76px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+      color: var(--ink);
       font: inherit;
+      font-size: clamp(1.65rem, 8vw, 2.1rem);
+      font-weight: 800;
+      text-align: center;
+      caret-color: var(--accent);
+      transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
     }
-    input {
-      border: 1px solid #aeb5c5;
-      padding: 0 14px;
-      letter-spacing: 0.18em;
+    .code-input:focus {
+      border-color: var(--accent);
+      outline: 0;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
+      transform: translateY(-2px);
     }
     button {
-      margin-top: 14px;
+      width: 100%;
+      min-height: 52px;
+      margin-top: 22px;
       border: 0;
+      border-radius: 13px;
       color: #fff;
-      background: #2a3fff;
+      background: var(--accent);
+      box-shadow: 0 9px 22px color-mix(in srgb, var(--accent) 25%, transparent);
+      font: inherit;
       font-weight: 700;
       cursor: pointer;
     }
-    button:disabled { opacity: 0.65; cursor: wait; }
-    #message { min-height: 1.5em; margin: 14px 0 0; color: #a11b35; }
+    button:hover:not(:disabled) { filter: brightness(1.07); }
+    button:disabled { opacity: .65; cursor: wait; }
+    #message { min-height: 1.5em; margin: 14px 0 0; color: #a11b35; font-size: .9rem; }
+    .footnote { margin: 24px 0 0; color: var(--muted); font-size: .8rem; text-align: center; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        color: #eaeeFA;
+        background: #0d1326;
+        --paper: #0d1326;
+        --surface: #141d35;
+        --ink: #eaeeFA;
+        --muted: #9aa4c0;
+        --line: #2a3250;
+        --accent: #8c9aff;
+      }
+      .mark { color: #0d1326; }
+      button { color: #0d1326; }
+      #message { color: #ff91a4; }
+      main { border-color: rgb(42 50 80 / 82%); box-shadow: 0 24px 70px rgb(0 0 0 / 30%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Ruang olahraga kita</h1>
-    <p>Masukkan PIN untuk membuka jadwal.</p>
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6.5 9.5v5M4 11v2M17.5 9.5v5M20 11v2M6.5 12h11M9 8l3 4-3 4M15 8l-3 4 3 4"/>
+      </svg>
+    </div>
+    <p class="eyebrow">Ruang latihan pribadi</p>
+    <h1>Senang kamu kembali.</h1>
+    <p class="intro">Masukkan kode akses 4 angka untuk membuka jadwal latihan kalian.</p>
     <form id="login-form">
-      <label for="pin">PIN</label>
-      <input id="pin" name="pin" type="password" inputmode="numeric"
-        pattern="[0-9]{4}" minlength="4" maxlength="4"
-        autocomplete="current-password" required autofocus>
-      <button id="submit" type="submit">Masuk</button>
+      <fieldset>
+        <legend>Kode akses</legend>
+        <div class="code-inputs" role="group" aria-label="Kode akses, 4 angka">
+          <input class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4"
+            autocomplete="one-time-code" aria-label="Angka pertama" required autofocus>
+          <input class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+            aria-label="Angka kedua" required>
+          <input class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+            aria-label="Angka ketiga" required>
+          <input class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
+            aria-label="Angka keempat" required>
+        </div>
+      </fieldset>
+      <button id="submit" type="submit">Masuk ke jadwal <span aria-hidden="true">→</span></button>
       <p id="message" role="status" aria-live="polite"></p>
     </form>
+    <p class="footnote">Akses aman · Progres latihan tetap tersimpan</p>
   </main>
   <script>
     const form = document.getElementById("login-form");
-    const input = document.getElementById("pin");
+    const inputs = Array.from(document.querySelectorAll(".code-input"));
     const button = document.getElementById("submit");
     const message = document.getElementById("message");
+
+    function enteredCode() {
+      return inputs.map((input) => input.value).join("");
+    }
+
+    function distributeDigits(digits, startIndex) {
+      const cleanDigits = digits.replace(/\D/g, "");
+      cleanDigits.split("").forEach((digit, offset) => {
+        const target = inputs[startIndex + offset];
+        if (target) target.value = digit;
+      });
+      const next = inputs[Math.min(startIndex + cleanDigits.length, inputs.length - 1)];
+      if (next) next.focus();
+    }
+
+    inputs.forEach((input, index) => {
+      input.addEventListener("input", () => {
+        const digits = input.value.replace(/\D/g, "");
+        input.value = "";
+        distributeDigits(digits, index);
+        message.textContent = "";
+      });
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Backspace" && !input.value && index > 0) {
+          inputs[index - 1].value = "";
+          inputs[index - 1].focus();
+        } else if (event.key === "ArrowLeft" && index > 0) {
+          inputs[index - 1].focus();
+        } else if (event.key === "ArrowRight" && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+      });
+      input.addEventListener("paste", (event) => {
+        event.preventDefault();
+        distributeDigits(event.clipboardData.getData("text"), index);
+        message.textContent = "";
+      });
+    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       message.textContent = "";
+      const code = enteredCode();
+      if (!/^\d{4}$/.test(code)) {
+        const firstEmpty = inputs.find((input) => !input.value);
+        message.textContent = "Lengkapi keempat angka untuk melanjutkan.";
+        if (firstEmpty) firstEmpty.focus();
+        return;
+      }
       button.disabled = true;
 
       try {
         const response = await fetch("/api/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ pin: input.value }),
+          body: JSON.stringify({ pin: code }),
         });
         const result = await response.json();
 
@@ -91,8 +222,9 @@
           return;
         }
         if (response.status === 401) {
-          message.textContent = "PIN tidak cocok.";
-          input.select();
+          message.textContent = "Kode akses tidak cocok. Coba lagi.";
+          inputs.forEach((input) => { input.value = ""; });
+          inputs[0].focus();
         } else if (response.status === 429) {
           message.textContent = "Terlalu banyak percobaan. Coba lagi nanti.";
         } else if (response.status === 503) {

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#2A3FFF">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Jadwal olahraga rumahan dengan checklist set, panduan gerakan, dan timer istirahat.">
-  <title>Jadwal Olahraga Rumahan</title>
+  <title>Jadwal Olahraga Tikah</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,7 +94,8 @@
       letter-spacing: -.025em;
       overflow-wrap: anywhere;
     }
-    .header-target { flex: 0 1 auto; text-align: right; }
+    .header-target { flex: 0 1 auto; color: var(--muted); text-align: right; text-decoration: none; }
+    .header-target:hover { color: var(--accent); }
     .desktop-nav { display: none; align-items: center; gap: 26px; flex: 0 0 auto; }
     .nav-button {
       min-height: 44px;
@@ -506,12 +507,12 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <span class="brand">Jadwal olahraga rumahan</span>
+      <span class="brand">Jadwal olahraga Tikah</span>
       <nav class="desktop-nav" aria-label="Halaman">
         <button class="nav-button" data-page="jadwal" aria-current="page">Jadwal</button>
         <button class="nav-button" data-page="panduan">Panduan</button>
       </nav>
-      <span class="header-target">Target 40 ke 55 kg</span>
+      <a class="header-target" href="/pilih.html">Ganti profil</a>
     </div>
   </header>
 
