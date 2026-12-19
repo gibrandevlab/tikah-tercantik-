@@ -5,239 +5,587 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#2A3FFF">
   <meta name="color-scheme" content="light dark">
-  <title>Masuk - Ruang Olahraga</title>
+  <meta name="description" content="Jadwal olahraga rumahan dengan checklist set, panduan gerakan, dan timer istirahat.">
+  <title>Jadwal Olahraga Tikah</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+
   <style>
-    :root {
-      color-scheme: light;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: #0e1b3d;
-      background: #eef0f4;
-      --paper: #eef0f4;
-      --surface: #f8f9fc;
-      --ink: #0e1b3d;
-      --muted: #566079;
-      --line: #cbd0dc;
-      --accent: #2a3fff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
-      background:
-        radial-gradient(ellipse at 18% 12%, rgb(42 63 255 / 12%), transparent 36%),
-        radial-gradient(ellipse at 90% 86%, rgb(177 128 255 / 13%), transparent 34%),
-        var(--paper);
-    }
-    main {
-      width: min(100%, 440px);
-      padding: clamp(26px, 7vw, 42px);
-      border: 1px solid rgb(203 208 220 / 82%);
-      border-radius: 26px;
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      box-shadow: 0 24px 70px rgb(14 27 61 / 14%);
-      backdrop-filter: blur(18px);
-    }
-    .mark {
-      display: grid;
-      width: 48px;
-      height: 48px;
-      margin-bottom: 28px;
-      place-items: center;
-      border-radius: 16px;
-      background: var(--ink);
-      color: #fff;
-    }
-    .mark svg { width: 25px; height: 25px; }
-    .eyebrow {
-      margin: 0 0 8px;
-      color: var(--accent);
-      font-size: .75rem;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    h1 { margin: 0; font-size: clamp(1.8rem, 8vw, 2.25rem); letter-spacing: -.055em; line-height: 1.05; }
-    .intro { margin: 12px 0 30px; color: var(--muted); line-height: 1.55; }
-    fieldset { margin: 0; padding: 0; border: 0; }
-    legend { margin-bottom: 12px; font-size: .9rem; font-weight: 750; }
-    .code-inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(9px, 3vw, 14px); }
-    .code-input {
-      width: 100%;
-      aspect-ratio: 1;
-      max-height: 76px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--paper);
-      color: var(--ink);
-      font: inherit;
-      font-size: clamp(1.65rem, 8vw, 2.1rem);
-      font-weight: 800;
-      text-align: center;
-      caret-color: var(--accent);
-      transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
-    }
-    .code-input:focus {
-      border-color: var(--accent);
-      outline: 0;
-      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
-      transform: translateY(-2px);
-    }
-    button {
-      width: 100%;
-      min-height: 52px;
-      margin-top: 22px;
-      border: 0;
-      border-radius: 13px;
-      color: #fff;
-      background: var(--accent);
-      box-shadow: 0 9px 22px color-mix(in srgb, var(--accent) 25%, transparent);
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button:hover:not(:disabled) { filter: brightness(1.07); }
-    button:disabled { opacity: .65; cursor: wait; }
-    #message { min-height: 1.5em; margin: 14px 0 0; color: #a11b35; font-size: .9rem; }
-    .footnote { margin: 24px 0 0; color: var(--muted); font-size: .8rem; text-align: center; }
+    :root { color-scheme: light; --paper: #EEF0F4; --surface: #F8F9FC; --ink: #0E1B3D; --muted: #566079; --line: #CBD0DC; --accent: #2A3FFF; --tint: #DCE1FF; --on-accent: #FFFFFF; --header-bg: color-mix(in srgb, var(--paper) 92%, transparent); --shadow: 0 12px 34px rgba(14, 27, 61, .12); --content-width: 1120px; --radius: 14px; --page-gutter: clamp(16px, 4vw, 32px); font-family: "Archivo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     @media (prefers-color-scheme: dark) {
-      :root {
-        color-scheme: dark;
-        color: #eaeeFA;
-        background: #0d1326;
-        --paper: #0d1326;
-        --surface: #141d35;
-        --ink: #eaeeFA;
-        --muted: #9aa4c0;
-        --line: #2a3250;
-        --accent: #8c9aff;
-      }
-      .mark { color: #0d1326; }
-      button { color: #0d1326; }
-      #message { color: #ff91a4; }
-      main { border-color: rgb(42 50 80 / 82%); box-shadow: 0 24px 70px rgb(0 0 0 / 30%); }
+      :root { color-scheme: dark; --paper: #0D1326; --surface: #141D35; --ink: #EAEEFA; --muted: #9AA4C0; --line: #2A3250; --accent: #8C9AFF; --tint: #1E2750; --on-accent: #0D1326; --header-bg: color-mix(in srgb, var(--paper) 92%, transparent); --shadow: 0 12px 34px rgba(0, 0, 0, .28); }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; overflow-x: hidden; background: var(--paper); color: var(--ink); -webkit-tap-highlight-color: transparent; font-size: 16px; line-height: 1.5; }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+
+    .site-header { position: relative; z-index: 5; border-bottom: 1px solid var(--line); background: var(--header-bg); padding-top: env(safe-area-inset-top); }
+    .header-inner { width: min(100% - (var(--page-gutter) * 2), var(--content-width)); min-height: 64px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; color: var(--muted); font-size: 14px; }
+    .brand { flex: 1 1 auto; min-width: 0; color: var(--ink); font-weight: 800; letter-spacing: -.025em; overflow-wrap: anywhere; }
+    .header-target { flex: 0 1 auto; color: var(--muted); text-align: right; text-decoration: none; }
+    .header-target:hover { color: var(--accent); }
+    .desktop-nav { display: none; align-items: center; gap: 26px; flex: 0 0 auto; }
+    .nav-button { min-height: 44px; padding: 7px 2px 5px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); cursor: pointer; font-size: 15px; font-weight: 700; }
+    .nav-button[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .page-shell { width: min(100% - (var(--page-gutter) * 2), var(--content-width)); min-height: calc(100dvh - 65px); margin-inline: auto; padding-top: clamp(18px, 3vw, 30px); padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+    .schedule-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .week-picker { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(4px, 1.4vw, 7px); min-width: 0; }
+    .week-day { display: flex; min-width: 0; min-height: 58px; flex-direction: column; align-items: stretch; justify-content: center; gap: 7px; padding: 8px 3px 7px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; font-size: 13px; font-weight: 800; text-align: center; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+    .week-day.is-today:not(.is-active) { border: 2px solid var(--accent); padding: 7px 2px 6px; }
+    .week-day.is-active { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+    .week-day-label { overflow: hidden; text-overflow: clip; white-space: nowrap; }
+    .progress-track { display: block; width: 100%; height: 3px; overflow: hidden; border-radius: 20px; background: var(--line); }
+    .week-day.is-active .progress-track { background: rgba(128, 128, 128, .45); }
+    .progress-fill { display: block; height: 100%; background: var(--accent); }
+    .week-day.is-active .progress-fill { background: var(--paper); }
+
+    .day-main { min-width: 0; }
+    .day-title { margin: 0; font-size: clamp(44px, 13vw, 76px); font-weight: 800; line-height: .98; letter-spacing: -.045em; font-stretch: 68%; overflow-wrap: anywhere; }
+    .day-subtitle { margin: 6px 0 0; font-size: clamp(17px, 3.2vw, 20px); line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
+    .day-goal { margin: 5px 0 0; color: var(--muted); overflow-wrap: anywhere; }
+    .day-meta { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+    .day-meta strong { color: var(--ink); }
+    .exercise-list { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 18px; }
+    .exercise-card { min-width: 0; padding: 17px 0 18px; border-top: 1px solid var(--line); }
+    .exercise-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px; }
+    .exercise-name { min-width: 0; margin: 0; font-size: clamp(18px, 4.4vw, 22px); font-weight: 800; line-height: 1.2; font-stretch: 88%; overflow-wrap: anywhere; }
+    .exercise-name.is-complete { color: var(--muted); }
+    .done-icon { display: inline-block; width: 19px; height: 19px; margin-left: 5px; vertical-align: -3px; color: var(--accent); }
+    .exercise-dose { min-width: 0; text-align: right; }
+    .dose-number { display: block; font-size: clamp(28px, 7.5vw, 39px); font-weight: 800; line-height: .98; letter-spacing: -.035em; white-space: nowrap; font-stretch: 68%; }
+    .dose-label { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .muscle-info { display: grid; grid-template-columns: minmax(82px, 106px) minmax(0, 1fr); gap: 3px 10px; margin: 11px 0 0; font-size: 14px; }
+    .muscle-info dt { color: var(--muted); }
+    .muscle-info dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+    .muscle-info dd:first-of-type { font-weight: 700; }
+    .exercise-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+    .set-buttons { display: flex; min-width: 0; flex-wrap: wrap; gap: 6px; }
+    .set-button { display: inline-grid; width: clamp(40px, 11vw, 48px); height: 44px; flex: 0 0 auto; place-items: center; padding: 0; border: 2px solid var(--ink); border-radius: 9px; background: transparent; color: var(--ink); cursor: pointer; font-size: 16px; font-weight: 800; }
+    .set-button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+    .set-button.is-just-completed { animation: set-button-pop .26s ease-out; }
+    @keyframes set-button-pop { 45% { transform: scale(1.13); } 100% { transform: scale(1); } }
+
+    .progress-feedback { position: fixed; z-index: 40; top: calc(14px + env(safe-area-inset-top)); left: 50%; display: flex; width: max-content; max-width: calc(100vw - 28px); align-items: center; gap: 10px; overflow: visible; padding: 12px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translate(-50%, -8px) scale(.97); }
+    .progress-feedback.is-visible { animation: feedback-in .22s ease-out forwards; }
+    .progress-feedback.is-hiding { animation: feedback-out .18s ease-in forwards; }
+    .progress-feedback.is-finish { border-color: var(--accent); }
+    .feedback-icon { display: inline-grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--tint); color: var(--accent); }
+    .feedback-icon svg { width: 20px; height: 20px; }
+    #feedbackText { position: relative; z-index: 1; font-weight: 700; }
+    .feedback-particles { position: absolute; z-index: 0; inset: 0; overflow: visible; pointer-events: none; }
+    .feedback-particles i { position: absolute; top: 50%; left: 50%; width: 5px; height: 8px; border-radius: 2px; background: var(--accent); opacity: 0; }
+    .feedback-particles i:nth-child(1) { --x: -54px; --y: -24px; --turn: -55deg; }
+    .feedback-particles i:nth-child(2) { --x: -32px; --y: 25px; --turn: 35deg; background: #e3a72f; }
+    .feedback-particles i:nth-child(3) { --x: 34px; --y: -28px; --turn: 60deg; background: #e36d82; }
+    .feedback-particles i:nth-child(4) { --x: 58px; --y: 20px; --turn: -35deg; }
+    .feedback-particles i:nth-child(5) { --x: 0px; --y: -34px; --turn: 25deg; background: #e3a72f; }
+    .feedback-particles i:nth-child(6) { --x: 5px; --y: 34px; --turn: -60deg; background: #e36d82; }
+    .progress-feedback.is-finish .feedback-particles i { animation: feedback-particle .72s ease-out both; }
+    .confetti-layer { position: fixed; z-index: 45; inset: 0; overflow: hidden; pointer-events: none; }
+    .confetti-piece { position: absolute; top: -14px; display: block; border-radius: 2px; opacity: 0; animation: confetti-fall var(--duration) cubic-bezier(.2, .65, .35, 1) var(--delay) forwards; will-change: transform, opacity; }
+    @keyframes feedback-in { to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+    @keyframes feedback-out { to { opacity: 0; transform: translate(-50%, -5px) scale(.98); } }
+    @keyframes feedback-particle { 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--turn)); } }
+    @keyframes confetti-fall { 10% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin)); } }
+
+    .exercise-actions { display: flex; flex: 0 0 auto; gap: 2px; }
+    .icon-button { display: inline-grid; width: 42px; height: 44px; place-items: center; padding: 0; border: 0; border-radius: 9px; background: transparent; color: var(--accent); cursor: pointer; text-decoration: none; }
+    .icon-button:hover, .icon-button.is-open { background: var(--tint); }
+    .icon-button svg { width: 26px; height: 26px; }
+    .exercise-tip { margin: 11px 0 0; padding-left: 12px; border-left: 3px solid var(--accent); font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+    .text-button { min-height: 44px; margin-top: 6px; padding: 8px 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+
+    .guide-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .guide-column { min-width: 0; }
+    .guide-title { margin: 26px 0 0; font-size: clamp(24px, 5.5vw, 31px); font-weight: 800; line-height: 1.08; letter-spacing: -.035em; font-stretch: 72%; overflow-wrap: anywhere; }
+    .guide-column:first-child .guide-title:first-child { margin-top: 0; }
+    .guide-section { margin-top: 15px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .guide-section ul { margin: 0; padding-left: 20px; }
+    .guide-section li { margin: 7px 0; padding-left: 2px; }
+    .guide-section p { margin: 0; overflow-wrap: anywhere; }
+    .guide-section p + p { margin-top: 10px; }
+
+    .rest-timer { position: fixed; z-index: 25; right: 12px; bottom: calc(68px + env(safe-area-inset-bottom)); left: 12px; color: var(--on-accent); background: var(--accent); box-shadow: var(--shadow); }
+    .rest-inner { display: flex; width: min(100%, var(--content-width)); min-height: 62px; align-items: center; gap: 12px; margin-inline: auto; padding: 9px 12px; }
+    .rest-label { min-width: 0; flex: 1 1 auto; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+    .rest-time { flex: 0 0 auto; font-size: clamp(27px, 8vw, 36px); font-weight: 800; line-height: 1; font-stretch: 68%; font-variant-numeric: tabular-nums; }
+    .rest-skip { min-height: 42px; flex: 0 0 auto; padding: 7px 12px; border: 2px solid currentColor; border-radius: 9px; background: transparent; color: inherit; cursor: pointer; font-size: 14px; font-weight: 800; }
+
+    .bottom-nav { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: var(--paper); }
+    .bottom-nav .nav-button { min-height: 58px; padding: 9px 8px; border-top: 3px solid transparent; border-bottom: 0; }
+    .bottom-nav .nav-button[aria-current="page"] { border-top-color: var(--accent); }
+
+    @media (max-width: 359px) {
+      :root { --page-gutter: 14px; }
+      .header-inner { min-height: 58px; gap: 8px; font-size: 12px; }
+      .brand { max-width: 54%; line-height: 1.25; }
+      .header-target { max-width: 44%; line-height: 1.25; }
+      .week-day { min-height: 54px; border-radius: 8px; font-size: 12px; }
+      .exercise-controls { gap: 4px; }
+      .set-buttons { gap: 4px; }
+      .set-button { width: 39px; height: 42px; }
+      .icon-button { width: 38px; height: 42px; }
+      .muscle-info { grid-template-columns: 82px minmax(0, 1fr); column-gap: 7px; font-size: 13px; }
+    }
+    @media (min-width: 600px) {
+      .week-day { min-height: 62px; padding-inline: 7px; font-size: 14px; }
+      .exercise-card { padding-block: 19px; }
+      .guide-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 64px); }
+      .guide-column:nth-child(2) .guide-title:first-child { margin-top: 0; }
+    }
+    @media (min-width: 760px) {
+      .header-inner { min-height: 76px; }
+      .desktop-nav { display: flex; }
+      .bottom-nav { display: none; }
+      .page-shell { min-height: calc(100dvh - 77px); padding-top: 26px; padding-bottom: 70px; }
+      .schedule-layout { grid-template-columns: minmax(190px, 240px) minmax(0, 1fr); align-items: start; gap: clamp(26px, 4vw, 48px); }
+      .week-picker { position: sticky; top: 20px; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .week-day { min-height: 66px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px; text-align: left; }
+      .week-day-label { min-width: 0; flex: 1 1 auto; white-space: normal; }
+      .progress-track { width: 48px; height: 4px; flex: 0 0 48px; }
+      .day-title { font-size: clamp(64px, 8vw, 78px); }
+      .exercise-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 48px); }
+      .rest-timer { right: 24px; bottom: 24px; left: auto; width: min(390px, calc(100vw - 48px)); border-radius: 14px; overflow: hidden; }
+      .rest-inner { padding: 12px 16px; }
+    }
+    @media (min-width: 1100px) {
+      .schedule-layout { grid-template-columns: 260px minmax(0, 1fr); gap: 52px; }
+      .exercise-list { column-gap: 52px; }
+    }
+    @media (max-width: 420px) and (orientation: landscape) {
+      .page-shell { padding-top: 14px; }
+      .schedule-layout { gap: 14px; }
+      .day-title { font-size: clamp(40px, 8vw, 56px); }
+      .week-picker { gap: 4px; }
+      .week-day { min-height: 48px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: .01ms !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M6.5 9.5v5M4 11v2M17.5 9.5v5M20 11v2M6.5 12h11M9 8l3 4-3 4M15 8l-3 4 3 4"/>
-      </svg>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="brand">Jadwal olahraga Tikah</span>
+      <nav class="desktop-nav" aria-label="Halaman">
+        <button class="nav-button" data-page="jadwal" aria-current="page">Jadwal</button>
+        <button class="nav-button" data-page="panduan">Panduan</button>
+      </nav>
+      <a class="header-target" href="/pilih.html">Ganti profil</a>
     </div>
-    <p class="eyebrow">Ruang latihan pribadi</p>
-    <h1>Senang kamu kembali.</h1>
-    <p class="intro">Masukkan kode akses 4 angka untuk membuka jadwal latihan kalian.</p>
-    <form id="login-form">
-      <fieldset>
-        <legend>Kode akses</legend>
-        <div class="code-inputs" role="group" aria-label="Kode akses, 4 angka">
-          <input class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4"
-            autocomplete="one-time-code" aria-label="Angka pertama" required autofocus>
-          <input class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
-            aria-label="Angka kedua" required>
-          <input class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
-            aria-label="Angka ketiga" required>
-          <input class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1"
-            aria-label="Angka keempat" required>
+  </header>
+
+  <div class="page-shell">
+    <section id="page-jadwal" aria-label="Jadwal olahraga">
+      <div class="schedule-layout">
+        <aside aria-label="Pemilih hari">
+          <div id="week" class="week-picker" role="tablist" aria-label="Pilih hari"></div>
+        </aside>
+        <main class="day-main">
+          <h1 id="dayTitle" class="day-title"></h1>
+          <p id="daySub" class="day-subtitle"></p>
+          <p id="dayGoal" class="day-goal"></p>
+          <p id="dayMeta" class="day-meta"></p>
+          <div id="list" class="exercise-list"></div>
+          <button id="resetBtn" class="text-button" type="button">Hapus centang hari ini</button>
+        </main>
+      </div>
+    </section>
+
+    <section id="page-panduan" class="guide-layout" aria-label="Panduan olahraga" hidden>
+      <div class="guide-column">
+        <h2 class="guide-title">Aturan tiap sesi</h2>
+        <div class="guide-section">
+          <ul>
+            <li>Pemanasan 5 menit: jalan di tempat, putar bahu dan pinggul, 10 glute bridge ringan.</li>
+            <li>Istirahat antar set 60 detik. Timer jalan otomatis saat kamu menandai satu set.</li>
+            <li>Turun pelan sekitar 3 detik, tahan 1 sampai 2 detik saat otot terasa kencang.</li>
+            <li>Pendinginan 5 menit: regangkan paha, pantat, dan punggung.</li>
+            <li>Kalau badan sangat lelah, kurangi 1 set. Jangan dipaksa.</li>
+          </ul>
         </div>
-      </fieldset>
-      <button id="submit" type="submit">Masuk ke jadwal <span aria-hidden="true">→</span></button>
-      <p id="message" role="status" aria-live="polite"></p>
-    </form>
-    <p class="footnote">Akses aman · Progres latihan tetap tersimpan</p>
-  </main>
+        <h2 class="guide-title">Kalau dumbel 1 kg terasa ringan</h2>
+        <div class="guide-section">
+          <ul>
+            <li>Tiap 2 sampai 3 minggu, tambah 2 sampai 3 repetisi per set.</li>
+            <li>Perlambat gerakan: turun 4 detik, tahan 2 detik di bawah.</li>
+            <li>Pindah ke versi satu kaki, atau tambah 1 set.</li>
+            <li>Setelah 4 sampai 6 minggu, beli resistance band atau dumbel yang bisa ditambah beban.</li>
+          </ul>
+        </div>
+        <h2 class="guide-title">Soal gerakan elbow drive</h2>
+        <div class="guide-section">
+          <p>Elbow drive di jadwal ini dilakukan tanpa beban: badan condong sekitar 45 derajat, tarik siku ke belakang sambil menjepit tulang belikat dan tahan 2 detik. Karena tanpa beban, kuncinya ada di tahanan dan kontrol, bukan di kecepatan. Melatih punggung atas dan bahu belakang, yang membantu postur dan membuat pinggang tampak lebih ramping.</p>
+        </div>
+      </div>
+      <div class="guide-column">
+        <h2 class="guide-title">Makan menentukan hasilnya</h2>
+        <div class="guide-section">
+          <ul>
+            <li>Olahraga membentuk, makanan jadi bahan bakunya. Tanpa kalori berlebih, badan malah makin kurus.</li>
+            <li>Makan besar 3 kali, ditambah camilan padat 2 sampai 3 kali: alpukat, selai kacang, telur, susu full cream, pisang, nasi.</li>
+            <li>Protein sekitar 1,6 gram per kg berat badan per hari.</li>
+            <li>Target aman: naik 0,25 sampai 0,5 kg per minggu, jadi 15 kg butuh sekitar 8 sampai 12 bulan.</li>
+            <li>Tidur 7 sampai 9 jam. Otot tumbuh saat istirahat.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="rest" class="rest-timer" hidden role="status" aria-live="polite">
+    <div class="rest-inner">
+      <span id="restLbl" class="rest-label">Istirahat</span>
+      <span id="restTime" class="rest-time">1:00</span>
+      <button id="restSkip" class="rest-skip" type="button">Lewati</button>
+    </div>
+  </div>
+
+  <div id="progressFeedback" class="progress-feedback" hidden role="status" aria-live="polite">
+    <span class="feedback-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+    </span>
+    <span id="feedbackText"></span>
+    <span class="feedback-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <nav class="bottom-nav" aria-label="Halaman">
+    <button class="nav-button" data-page="jadwal" aria-current="page">Jadwal</button>
+    <button class="nav-button" data-page="panduan">Panduan</button>
+  </nav>
+
   <script>
-    const form = document.getElementById("login-form");
-    const inputs = Array.from(document.querySelectorAll(".code-input"));
-    const button = document.getElementById("submit");
-    const message = document.getElementById("message");
+    (function () {
+      "use strict";
 
-    function enteredCode() {
-      return inputs.map((input) => input.value).join("");
-    }
+      var youtubeSearch = function (query) {
+        return "https://www.youtube.com/results?search_query=" + encodeURIComponent(query);
+      };
 
-    function distributeDigits(digits, startIndex) {
-      const cleanDigits = digits.replace(/\D/g, "");
-      cleanDigits.split("").forEach((digit, offset) => {
-        const target = inputs[startIndex + offset];
-        if (target) target.value = digit;
-      });
-      const next = inputs[Math.min(startIndex + cleanDigits.length, inputs.length - 1)];
-      if (next) next.focus();
-    }
+      var ICON = {
+        play: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z"/></svg>',
+        info: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"/></svg>',
+        check: '<svg class="done-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" role="img" aria-label="Selesai"><title>Selesai</title><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>'
+      };
 
-    inputs.forEach((input, index) => {
-      input.addEventListener("input", () => {
-        const digits = input.value.replace(/\D/g, "");
-        input.value = "";
-        distributeDigits(digits, index);
-        message.textContent = "";
-      });
-      input.addEventListener("keydown", (event) => {
-        if (event.key === "Backspace" && !input.value && index > 0) {
-          inputs[index - 1].value = "";
-          inputs[index - 1].focus();
-        } else if (event.key === "ArrowLeft" && index > 0) {
-          inputs[index - 1].focus();
-        } else if (event.key === "ArrowRight" && index < inputs.length - 1) {
-          inputs[index + 1].focus();
-        }
-      });
-      input.addEventListener("paste", (event) => {
-        event.preventDefault();
-        distributeDigits(event.clipboardData.getData("text"), index);
-        message.textContent = "";
-      });
-    });
+      var EX = {
+        sumo: { n: "Sumo squat", main: "Paha dalam, pantat", sec: "Paha depan", tip: "Kaki lebar, ujung kaki mengarah keluar, lutut searah jari kaki. Pegang kedua dumbel di depan perut. Turun 3 detik.", q: "sumo squat proper form tutorial" },
+        sumop: { n: "Sumo squat dengan pulse", main: "Paha dalam, pantat", sec: "Paha depan", tip: "Lakukan 10 squat penuh, lalu 5 pulse kecil di posisi paling bawah tanpa berdiri. Hitung semuanya sebagai 1 set.", q: "sumo squat pulse tutorial" },
+        rdl: { n: "RDL (Romanian deadlift)", main: "Paha belakang, pantat", sec: "Punggung bawah", tip: "Dorong pinggul ke belakang, punggung tetap lurus, dumbel dekat kaki. Rasakan tarikan di paha belakang. Turun 3 detik.", q: "dumbbell romanian deadlift form tutorial" },
+        bulg: { n: "Bulgarian split squat", main: "Pantat, paha depan", sec: "Paha belakang", tip: "Kaki belakang bertumpu di kasur. Badan sedikit condong ke depan supaya pantat lebih bekerja. Selesaikan satu kaki dulu, baru ganti.", q: "bulgarian split squat glute form tutorial" },
+        splitsq: { n: "Split squat (pegangan meja)", main: "Pantat, paha depan", sec: "Paha belakang", tip: "Kedua kaki tetap di lantai tanpa disangkutkan ke meja atau kasur. Pegang tepi meja untuk keseimbangan, badan sedikit condong ke depan supaya pantat lebih bekerja. Turun pelan 3 detik, selesaikan satu kaki dulu baru ganti.", q: "supported split squat proper form tutorial" },
+        bridge: { n: "Glute bridge di kasur", main: "Pantat", sec: "Paha belakang", tip: "Tanpa alat. Angkat pinggul, tahan 2 detik di atas sambil meremas pantat, turun pelan.", q: "glute bridge proper form tutorial" },
+        bridge1: { n: "Glute bridge satu kaki", main: "Pantat", sec: "Paha belakang, perut", tip: "Satu kaki diluruskan ke atas. Jaga pinggul tetap rata, jangan miring ke satu sisi.", q: "single leg glute bridge tutorial" },
+        bhold: { n: "Glute bridge hold jepit bantal", main: "Pantat, paha dalam", sec: "Paha belakang, dasar panggul", tip: "Telentang, lutut ditekuk, selipkan bantal atau gulungan handuk di antara lutut. Angkat pinggul tinggi lalu tahan sambil terus menjepit bantal dan meremas pantat tanpa jeda selama durasi.", q: "glute bridge isometric squeeze hold tutorial" },
+        frog: { n: "Frog pump", main: "Pantat, paha dalam", sec: "Dasar panggul, paha belakang", tip: "Telentang, tempelkan kedua telapak kaki dan biarkan lutut membuka ke samping seperti kupu-kupu. Dorong pinggul naik sambil meremas pantat dan dasar panggul 1 detik di atas, lalu turun pelan hampir menyentuh alas.", q: "frog pump exercise proper form tutorial" },
+        wallsit: { n: "Wall sit jepit bantal", main: "Paha depan, paha dalam", sec: "Pantat, dasar panggul", tip: "Sandarkan punggung rata ke tembok, geser turun sampai paha hampir sejajar lantai (lutut sekitar 90 derajat). Jepit bantal atau gulungan handuk di antara lutut dengan konstan selama durasi tanpa menahan napas.", q: "wall sit pillow squeeze tutorial" },
+        side: { n: "Side lying leg raise", main: "Pantat samping (gluteus medius)", sec: "Pinggul", tip: "Tidur miring, kaki atas sedikit ke belakang. Angkat pelan, jangan diayun. Selesaikan satu sisi dulu.", q: "side lying leg raise glute medius tutorial" },
+        situp: { n: "Sit up", main: "Perut", sec: "Otot pinggul depan", tip: "Kaki ditahan kasur atau bawah lemari. Naik dengan tenaga perut, jangan menarik leher.", q: "sit up proper form tutorial" },
+        legraise: { n: "Lying leg raise", main: "Perut bawah, pinggul depan", sec: "Dasar panggul, paha depan", tip: "Telentang, tangan di samping badan atau sedikit di bawah pantat supaya punggung bawah tetap menempel lantai. Angkat kedua kaki rapat (boleh sedikit menekuk lutut), lalu turun pelan 3 detik tanpa menyentuh alas.", q: "lying leg raise proper form tutorial" },
+        flutter: { n: "Flutter kick", main: "Perut bawah, pinggul depan", sec: "Paha depan, dasar panggul", tip: "Telentang, tangan di samping pinggul atau sedikit di bawah pantat. Jaga punggung bawah tetap menempel lantai (kalau mulai melengkung, angkat kaki lebih tinggi). Ayunkan kedua kaki kecil dan pelan naik-turun bergantian selama durasi.", q: "flutter kicks proper form tutorial" },
+        curl: { n: "Dumbbell curl", main: "Lengan depan (biceps)", sec: "Lengan bawah", tip: "Siku menempel di badan. Angkat, lalu turunkan pelan selama 3 detik.", q: "dumbbell bicep curl proper form tutorial" },
+        elbow: { n: "Elbow drive tanpa beban", main: "Punggung atas, bahu belakang", sec: "Lengan belakang", tip: "Tanpa dumbel. Badan condong sekitar 45 derajat, tangan mengepal ringan di depan dada. Tarik kedua siku ke belakang sejauh mungkin, jepit tulang belikat, tahan 2 detik, lalu kembali pelan.", q: "unweighted elbow drive back exercise tutorial" },
+        push: { n: "Push-up lutut", main: "Dada, bahu depan", sec: "Lengan belakang, perut", tip: "Lutut bertumpu di kasur atau alas. Badan lurus dari lutut sampai kepala sambil mengencangkan perut dan pantat. Turun pelan 3 detik sampai dada mendekati lantai, tahan 1–2 detik, lalu dorong naik.", q: "knee push up proper form tutorial" },
+        pullover: { n: "Dumbbell pullover", main: "Dada, punggung lebar", sec: "Lengan belakang", tip: "Telentang, lutut ditekuk. Pegang dumbel di atas dada dengan siku sedikit menekuk. Turunkan ke belakang kepala dengan lengan hampir lurus sampai dada dan sisi punggung terasa meregang, lalu tarik kembali ke atas dada. Turun 3 detik. Dengan dua dumbel 1 kg, pegang keduanya sekaligus atau satu per tangan.", q: "dumbbell pullover on floor tutorial" },
+        fly: { n: "Floor fly", main: "Dada, terutama sisi luar", sec: "Bahu depan", tip: "Telentang, lutut ditekuk. Siku sedikit menekuk, buka kedua lengan lebar ke samping dengan busur besar sampai hampir menyentuh lantai, lalu satukan lagi di atas dada (boleh sedikit miring ke arah kepala). Turun 3 detik.", q: "dumbbell floor fly tutorial" },
+        fpress: { n: "Floor press", main: "Dada tengah", sec: "Bahu depan, lengan belakang", tip: "Telentang, lutut ditekuk. Turunkan dumbel ke samping dada sampai siku hampir menyentuh lantai, lalu dorong lurus ke atas. Boleh bergantian kiri dan kanan seperti di video. Turun 3 detik.", q: "dumbbell floor press tutorial" },
+        plank: { n: "Plank", main: "Perut, otot inti", sec: "Bahu, pantat", tip: "Perut kencang, pinggul sejajar badan. Jangan biarkan pinggul turun atau naik.", q: "plank proper form tutorial" },
+        dead: { n: "Dead bug", main: "Perut bawah, otot inti", sec: "Pinggul", tip: "Punggung bawah tetap menempel lantai. Gerakkan tangan dan kaki yang berlawanan, pelan.", q: "dead bug exercise tutorial" }
+      };
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      message.textContent = "";
-      const code = enteredCode();
-      if (!/^\d{4}$/.test(code)) {
-        const firstEmpty = inputs.find((input) => !input.value);
-        message.textContent = "Lengkapi keempat angka untuk melanjutkan.";
-        if (firstEmpty) firstEmpty.focus();
-        return;
+      // [id gerakan, jumlah set, repetisi/durasi, keterangan]
+      var PLAN = [
+        { k: "Sen", d: "Senin", t: "Pantat dan paha A", g: "Membentuk pantat penuh dan paha dalam.", items: [["sumo", 4, "15", ""], ["rdl", 4, "15", ""], ["bridge", 3, "20", ""], ["side", 3, "15", "per sisi"], ["frog", 3, "25", ""]] },
+        { k: "Sel", d: "Selasa", t: "Dada dan punggung atas", g: "Dada, punggung atas, bahu belakang, dan lengan depan.", items: [["pullover", 3, "12", ""], ["fly", 3, "15", ""], ["fpress", 3, "15", ""], ["elbow", 3, "20", ""], ["curl", 3, "15", ""], ["push", 3, "12", ""]] },
+        { k: "Rab", d: "Rabu", t: "Pantat dan paha B", g: "Membentuk pantat bulat dan paha samping.", items: [["splitsq", 4, "10", "per kaki"], ["sumop", 3, "15", ""], ["side", 3, "20", "per sisi"], ["bridge1", 3, "12", "per sisi"], ["wallsit", 3, "30–45", "detik"]] },
+        { k: "Kam", d: "Kamis", t: "Perut dan pinggul", g: "Perut rata dan pinggang ramping.", items: [["situp", 4, "15", ""], ["bridge", 3, "20", ""], ["side", 3, "20", "per sisi"], ["plank", 3, "30–45", "detik"], ["dead", 3, "10", "per sisi"], ["legraise", 3, "12", ""]] },
+        { k: "Jum", d: "Jumat", t: "Pantat dan paha C", g: "Pantat penuh dan pinggul samping (hip dips).", items: [["rdl", 4, "15", ""], ["splitsq", 3, "10", "per kaki"], ["sumo", 4, "15", ""], ["bridge", 3, "25", ""], ["bhold", 3, "30–45", "detik"]] },
+        { k: "Sab", d: "Sabtu", t: "Dada, lengan, dan perut", g: "Dada, lengan depan, postur punggung atas, dan perut.", items: [["pullover", 3, "21", ""], ["fly", 4, "15", ""], ["fpress", 3, "25", ""], ["curl", 4, "15", ""], ["elbow", 3, "20", ""], ["situp", 4, "15", ""], ["flutter", 3, "30", "detik"]] },
+        { k: "Min", d: "Minggu", t: "Istirahat", g: "Otot tumbuh saat istirahat.", rest: true, items: [] }
+      ];
+
+      var STORAGE_KEY = "jadwal-olahraga-v2";
+      var memoryState = {};
+      var feedbackTimer = null;
+      var feedbackHideTimer = null;
+      var confettiClearTimer = null;
+      var todayIndex = (new Date().getDay() + 6) % 7;
+      var currentDay = todayIndex;
+      var $ = function (id) { return document.getElementById(id); };
+
+      function loadState() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+        catch (error) { return memoryState; }
       }
-      button.disabled = true;
-
-      try {
-        const response = await fetch("/api/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ pin: code }),
+      function saveState(value) {
+        memoryState = value;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(value)); }
+        catch (error) { /* Tetap berfungsi selama halaman terbuka jika penyimpanan diblokir. */ }
+      }
+      function getWeekId() {
+        var date = new Date();
+        var start = new Date(date.getFullYear(), 0, 1);
+        return date.getFullYear() + "-" + Math.ceil((((date - start) / 86400000) + start.getDay() + 1) / 7);
+      }
+      function getState() {
+        var saved = loadState();
+        if (saved.week !== getWeekId() || !saved.sets) return { week: getWeekId(), sets: {} };
+        return saved;
+      }
+      function getDayTotals(index, saved) {
+        var total = 0;
+        var done = 0;
+        PLAN[index].items.forEach(function (item, itemIndex) {
+          total += item[1];
+          done += Math.min(item[1], saved.sets[index + "-" + itemIndex] || 0);
         });
-        const result = await response.json();
+        return { total: total, done: done };
+      }
 
-        if (response.ok && result.ok) {
-          window.location.replace("/");
+      function showProgressFeedback(percent) {
+        var messages = {
+          25: "Seperempat sesi selesai. Awal yang bagus.",
+          50: "Setengah sesi selesai. Lanjut pelan-pelan.",
+          75: "Tinggal sedikit lagi.",
+          100: "Sesi hari ini selesai. Kamu konsisten."
+        };
+        var feedback = $("progressFeedback");
+        clearTimeout(feedbackTimer);
+        clearTimeout(feedbackHideTimer);
+        feedback.hidden = false;
+        feedback.classList.remove("is-visible", "is-hiding", "is-finish");
+        $("feedbackText").textContent = messages[percent];
+        void feedback.offsetWidth;
+        feedback.classList.add("is-visible");
+        if (percent === 100) {
+          feedback.classList.add("is-finish");
+          launchConfetti();
+        }
+        feedbackTimer = setTimeout(function () {
+          feedback.classList.remove("is-visible", "is-finish");
+          feedback.classList.add("is-hiding");
+          feedbackHideTimer = setTimeout(function () {
+            feedback.hidden = true;
+            feedback.classList.remove("is-hiding");
+          }, 180);
+        }, percent === 100 ? 3200 : 2200);
+      }
+
+      function launchConfetti() {
+        var layer = $("confettiLayer");
+        var colors = ["#2A3FFF", "#E3A72F", "#E36D82", "#5DAE92", "#8C9AFF"];
+        layer.textContent = "";
+        clearTimeout(confettiClearTimer);
+
+        for (var index = 0; index < 42; index++) {
+          var piece = document.createElement("i");
+          piece.className = "confetti-piece";
+          piece.style.left = Math.round(Math.random() * 100) + "%";
+          piece.style.width = Math.round(5 + Math.random() * 5) + "px";
+          piece.style.height = Math.round(7 + Math.random() * 7) + "px";
+          piece.style.backgroundColor = colors[index % colors.length];
+          piece.style.setProperty("--drift", Math.round(Math.random() * 180 - 90) + "px");
+          piece.style.setProperty("--spin", Math.round(Math.random() * 720 - 360) + "deg");
+          piece.style.setProperty("--duration", (1.5 + Math.random() * 0.7) + "s");
+          piece.style.setProperty("--delay", (Math.random() * 0.25) + "s");
+          layer.appendChild(piece);
+        }
+
+        confettiClearTimer = setTimeout(function () { layer.textContent = ""; }, 2800);
+      }
+
+      function renderWeek() {
+        var saved = getState();
+        $("week").innerHTML = PLAN.map(function (plan, index) {
+          var totals = getDayTotals(index, saved);
+          var percent = totals.total ? Math.round((totals.done / totals.total) * 100) : 0;
+          var classes = "week-day" + (index === currentDay ? " is-active" : "") + (index === todayIndex ? " is-today" : "");
+          var todayLabel = index === todayIndex ? ", hari ini" : "";
+          return '<button type="button" class="' + classes + '" role="tab" aria-selected="' + (index === currentDay) + '" data-day="' + index + '" aria-label="' + plan.d + todayLabel + '">' +
+            '<span class="week-day-label">' + plan.k + '</span>' +
+            '<span class="progress-track" aria-hidden="true"><i class="progress-fill" style="width:' + percent + '%"></i></span>' +
+            '</button>';
+        }).join("");
+
+        Array.prototype.forEach.call(document.querySelectorAll("#week [data-day]"), function (button) {
+          button.addEventListener("click", function () {
+            currentDay = Number(button.dataset.day);
+            render();
+          });
+        });
+      }
+
+      function renderDay() {
+        var plan = PLAN[currentDay];
+        var saved = getState();
+        var totals = getDayTotals(currentDay, saved);
+
+        $("dayTitle").textContent = plan.d;
+        $("daySub").textContent = plan.t;
+        $("dayGoal").textContent = plan.g + (currentDay === todayIndex ? " Hari ini." : "");
+
+        if (plan.rest) {
+          $("dayMeta").textContent = "";
+          $("list").innerHTML = '<article class="exercise-card"><p> Boleh jalan santai 20 menit atau peregangan ringan. Tidak perlu latihan.</p><p style="margin-top:10px">Pastikan makan cukup dan tidur cukup.</p></article>';
+          $("resetBtn").hidden = true;
           return;
         }
-        if (response.status === 401) {
-          message.textContent = "Kode akses tidak cocok. Coba lagi.";
-          inputs.forEach((input) => { input.value = ""; });
-          inputs[0].focus();
-        } else if (response.status === 429) {
-          message.textContent = "Terlalu banyak percobaan. Coba lagi nanti.";
-        } else if (response.status === 503) {
-          message.textContent = "Akses belum dikonfigurasi. Hubungi pemilik app.";
-        } else {
-          message.textContent = "Belum bisa masuk. Coba lagi sebentar.";
-        }
-      } catch {
-        message.textContent = "Tidak bisa menghubungi server. Coba lagi.";
-      } finally {
-        button.disabled = false;
+
+        $("resetBtn").hidden = false;
+        var minutes = Math.round((totals.total * 2.4 + 10) / 5) * 5;
+        $("dayMeta").innerHTML = '<strong>' + totals.done + ' dari ' + totals.total + ' set selesai.</strong> Total sekitar ' + minutes + ' menit termasuk pemanasan.';
+
+        $("list").innerHTML = plan.items.map(function (item, itemIndex) {
+          var exercise = EX[item[0]];
+          var key = currentDay + "-" + itemIndex;
+          var count = saved.sets[key] || 0;
+          var complete = count >= item[1];
+          var setButtons = "";
+
+          for (var setNumber = 1; setNumber <= item[1]; setNumber++) {
+            var pressed = count >= setNumber;
+            setButtons += '<button type="button" class="set-button" data-key="' + key + '" data-set="' + setNumber + '" aria-pressed="' + pressed + '" aria-label="Set ' + setNumber + '">' + setNumber + '</button>';
+          }
+
+          return '<article class="exercise-card">' +
+            '<div class="exercise-heading">' +
+              '<h3 class="exercise-name' + (complete ? ' is-complete' : '') + '">' + exercise.n + (complete ? ICON.check : '') + '</h3>' +
+              '<div class="exercise-dose"><strong class="dose-number">' + item[1] + '×' + item[2] + '</strong><span class="dose-label">' + (item[3] || 'set × repetisi') + '</span></div>' +
+            '</div>' +
+            '<dl class="muscle-info">' +
+              '<dt>Otot utama</dt><dd>' + exercise.main + '</dd>' +
+              '<dt>Ikut bekerja</dt><dd>' + exercise.sec + '</dd>' +
+            '</dl>' +
+            '<div class="exercise-controls">' +
+              '<div class="set-buttons" role="group" aria-label="Tandai set selesai">' + setButtons + '</div>' +
+              '<div class="exercise-actions">' +
+                '<a class="icon-button" href="' + youtubeSearch(exercise.q) + '" target="_blank" rel="noopener noreferrer" title="Video tutorial" aria-label="Buka video tutorial ' + exercise.n + '">' + ICON.play + '</a>' +
+                '<button type="button" class="icon-button tip-button" title="Cara melakukan" aria-label="Lihat cara melakukan ' + exercise.n + '" aria-expanded="false">' + ICON.info + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<p class="exercise-tip" hidden>' + exercise.tip + '</p>' +
+          '</article>';
+        }).join("");
+
+        Array.prototype.forEach.call(document.querySelectorAll(".set-button"), function (button) {
+          button.addEventListener("click", function () {
+            var state = getState();
+            var key = button.dataset.key;
+            var setNumber = Number(button.dataset.set);
+            var previous = state.sets[key] || 0;
+            var marking = setNumber > previous;
+            var previousTotals = getDayTotals(currentDay, state);
+            state.sets[key] = marking ? setNumber : setNumber - 1;
+            saveState(state);
+            render();
+
+            if (marking) {
+              var animatedButton = document.querySelector('.set-button[data-key="' + key + '"][data-set="' + setNumber + '"]');
+              if (animatedButton) animatedButton.classList.add("is-just-completed");
+
+              var updatedTotals = getDayTotals(currentDay, state);
+              var milestone = [25, 50, 75, 100].filter(function (threshold) {
+                return previousTotals.total > 0 &&
+                  previousTotals.done * 100 < previousTotals.total * threshold &&
+                  updatedTotals.done * 100 >= updatedTotals.total * threshold;
+              }).pop();
+              if (milestone) showProgressFeedback(milestone);
+              if (updatedTotals.done < updatedTotals.total) startRest(60);
+              else stopRest();
+            }
+          });
+        });
+
+        Array.prototype.forEach.call(document.querySelectorAll(".tip-button"), function (button) {
+          button.addEventListener("click", function () {
+            var card = button.closest(".exercise-card");
+            var tip = card.querySelector(".exercise-tip");
+            var open = tip.hidden;
+            tip.hidden = !open;
+            button.setAttribute("aria-expanded", String(open));
+            button.classList.toggle("is-open", open);
+          });
+        });
       }
-    });
+
+      function render() {
+        renderWeek();
+        renderDay();
+      }
+
+      $("resetBtn").addEventListener("click", function () {
+        var saved = getState();
+        Object.keys(saved.sets).forEach(function (key) {
+          if (key.indexOf(currentDay + "-") === 0) delete saved.sets[key];
+        });
+        saveState(saved);
+        stopRest();
+        render();
+      });
+
+      // Timer istirahat.
+      var timer = null;
+      var remaining = 0;
+      var hideTimer = null;
+      function formatTime(seconds) {
+        return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+      }
+      function startRest(seconds) {
+        clearInterval(timer);
+        clearTimeout(hideTimer);
+        remaining = seconds;
+        $("restLbl").textContent = "Istirahat";
+        $("restTime").textContent = formatTime(remaining);
+        $("rest").hidden = false;
+        timer = setInterval(function () {
+          remaining -= 1;
+          if (remaining <= 0) {
+            clearInterval(timer);
+            timer = null;
+            $("restLbl").textContent = "Lanjut ke set berikutnya";
+            $("restTime").textContent = "0:00";
+            try { if (navigator.vibrate) navigator.vibrate([250, 120, 250]); } catch (error) { /* Getaran opsional. */ }
+            hideTimer = setTimeout(stopRest, 6000);
+          } else {
+            $("restTime").textContent = formatTime(remaining);
+          }
+        }, 1000);
+      }
+      function stopRest() {
+        clearInterval(timer);
+        clearTimeout(hideTimer);
+        timer = null;
+        hideTimer = null;
+        $("rest").hidden = true;
+      }
+      $("restSkip").addEventListener("click", stopRest);
+
+      // Navigasi halaman: tab atas pada desktop dan bar bawah pada HP.
+      Array.prototype.forEach.call(document.querySelectorAll("[data-page]"), function (button) {
+        button.addEventListener("click", function () {
+          var page = button.dataset.page;
+          Array.prototype.forEach.call(document.querySelectorAll("[data-page]"), function (navButton) {
+            if (navButton.dataset.page === page) navButton.setAttribute("aria-current", "page");
+            else navButton.removeAttribute("aria-current");
+          });
+          $("page-jadwal").hidden = page !== "jadwal";
+          $("page-panduan").hidden = page !== "panduan";
+          if (page !== "jadwal") stopRest();
+          window.scrollTo({ top: 0, behavior: "auto" });
+        });
+      });
+
+      render();
+    })();
   </script>
 </body>
 </html>
