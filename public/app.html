@@ -282,7 +282,7 @@
         sumop: { n: "Sumo squat dengan pulse", main: "Paha dalam, pantat", sec: "Paha depan", tip: "Lakukan 10 squat penuh, lalu 5 pulse kecil di posisi paling bawah tanpa berdiri. Hitung semuanya sebagai 1 set.", q: "sumo squat pulse tutorial" },
         rdl: { n: "RDL (Romanian deadlift)", main: "Paha belakang, pantat", sec: "Punggung bawah", tip: "Dorong pinggul ke belakang, punggung tetap lurus, dumbel dekat kaki. Rasakan tarikan di paha belakang. Turun 3 detik.", q: "dumbbell romanian deadlift form tutorial" },
         bulg: { n: "Bulgarian split squat", main: "Pantat, paha depan", sec: "Paha belakang", tip: "Kaki belakang bertumpu di kasur. Badan sedikit condong ke depan supaya pantat lebih bekerja. Selesaikan satu kaki dulu, baru ganti.", q: "bulgarian split squat glute form tutorial" },
-        splitsq: { n: "Split squat (pegangan meja)", main: "Pantat, paha depan", sec: "Paha belakang", tip: "Kedua kaki tetap di lantai tanpa disangkutkan ke meja atau kasur. Pegang tepi meja untuk keseimbangan, badan sedikit condong ke depan supaya pantat lebih bekerja. Turun pelan 3 detik, selesaikan satu kaki dulu baru ganti.", q: "supported split squat proper form tutorial" },
+        splitsq: { n: "B-Stance squat (kickstand)", main: "Pantat, paha depan", sec: "Paha belakang", tip: "Tanpa alat dan cukup di satu titik. Posisikan satu kaki agak ke belakang sejajar tumit kaki depan dengan ujung jari menyentuh lantai (tumit diangkat) sebagai penyeimbang. Tumpuan 80% di kaki depan. Dorong pinggul ke belakang sambil turun pelan 3 detik, tahan 1 detik di bawah, lalu dorong naik. Selesaikan satu kaki dulu baru ganti.", q: "bodyweight b stance squat proper form tutorial" },
         bridge: { n: "Glute bridge di kasur", main: "Pantat", sec: "Paha belakang", tip: "Tanpa alat. Angkat pinggul, tahan 2 detik di atas sambil meremas pantat, turun pelan.", q: "glute bridge proper form tutorial" },
         bridge1: { n: "Glute bridge satu kaki", main: "Pantat", sec: "Paha belakang, perut", tip: "Satu kaki diluruskan ke atas. Jaga pinggul tetap rata, jangan miring ke satu sisi.", q: "single leg glute bridge tutorial" },
         bhold: { n: "Glute bridge hold jepit bantal", main: "Pantat, paha dalam", sec: "Paha belakang, dasar panggul", tip: "Telentang, lutut ditekuk, selipkan bantal atau gulungan handuk di antara lutut. Angkat pinggul tinggi lalu tahan sambil terus menjepit bantal dan meremas pantat tanpa jeda selama durasi.", q: "glute bridge isometric squeeze hold tutorial" },
@@ -304,7 +304,7 @@
       };
 
       // [id gerakan, jumlah set, repetisi/durasi, keterangan]
-var PLAN = [
+      var PLAN = [
         { k: "Sen", d: "Senin", t: "Pantat dan paha A", g: "Membentuk pantat penuh dan paha dalam.", items: [["sumo", 4, "17", ""], ["rdl", 4, "17", ""], ["bridge", 3, "23", ""], ["side", 3, "17", "per sisi"], ["frog", 3, "29", ""]] },
         { k: "Sel", d: "Selasa", t: "Dada dan punggung atas", g: "Dada, punggung atas, bahu belakang, dan lengan depan.", items: [["pullover", 3, "14", ""], ["fly", 3, "17", ""], ["fpress", 3, "17", ""], ["elbow", 3, "23", ""], ["curl", 3, "23", ""], ["squeezeBridge", 3, "21", ""]] },
         { k: "Rab", d: "Rabu", t: "Pantat dan paha B", g: "Membentuk pantat bulat dan paha samping.", items: [["splitsq", 4, "12", "per kaki"], ["sumop", 3, "20", ""], ["side", 3, "23", "per sisi"], ["bridge1", 3, "14", "per sisi"], ["wallsit", 3, "35–52", "detik"]] },
